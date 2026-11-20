@@ -23,7 +23,7 @@ Denne repo er **referencebasen** for alle Thyxo-projekter. Link til den (`https:
 
 ## Oversigten (viewer)
 
-`viewer/` er en installérbar PWA, der viser `projects.json` med ikoner. Vercel-projektet `magi-apps` er koblet til denne repo og deployer ved push til `main`. Kør den lokalt sådan her:
+`viewer/` er en installérbar PWA, der viser `projects.json` med ikoner. Vercel-projektet `thyxo-apps` (https://thyxo-apps.vercel.app) er koblet til denne repo og deployer ved push til `main`. Kør den lokalt sådan her:
 
 ```bash
 cp projects.json viewer/ && python3 -m http.server -d viewer 8000

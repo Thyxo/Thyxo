@@ -1,5 +1,5 @@
 {
-  "_om": "Kataloget over alle Thyxo-projekter. Én kilde til både vieweren (viewer/) og agenter. Ret her, push til main, så opdaterer viewer.thyxo-siden sig selv.",
+  "_om": "Kataloget over alle Thyxo-projekter. Én kilde til både vieweren (viewer/) og agenter. Ret her, push til main, så opdaterer https://thyxo-apps.vercel.app sig selv.",
   "categories": [
     { "id": "magi", "name": "Magi", "emoji": "🎩", "guide": "guides/magi.md" },
     { "id": "produktivitet", "name": "Produktivitet", "emoji": "✅" },

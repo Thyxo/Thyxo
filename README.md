@@ -2,7 +2,7 @@
 
 Jeg bygger apps og værktøjer: mentalisme-rekvisitter, spil, Minecraft-værktøjer og lidt hverdagsnyttigt. Det er mest PWA'er i vanilla JS og React, plus native iPhone-apps i SwiftUI (sideloadet med SideStore).
 
-📱 **Oversigt med ikoner:** [magi-apps-thyxos-projects.vercel.app](https://magi-apps-thyxos-projects.vercel.app). Den kan installeres som webapp.
+📱 **Oversigt med ikoner:** [thyxo-apps.vercel.app](https://thyxo-apps.vercel.app). Den kan installeres som webapp.
 🤖 **Til agenter:** start i [AGENTS.md](AGENTS.md). Hele kataloget ligger i [projects.json](projects.json).
 
 ## 📘 Guides
