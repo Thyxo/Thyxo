@@ -1,51 +1,75 @@
 # Mine projekter 👋
 
-Jeg bygger apps og værktøjer, i et bredt omfang: mentalisme-rekvisitter, spil, Minecraft-værktøjer og lidt hverdagsnyttigt. Mest PWA'er i vanilla JS og React, plus lidt SwiftUI og Rust.
+Jeg bygger apps og værktøjer: mentalisme-rekvisitter, spil, Minecraft-værktøjer og lidt hverdagsnyttigt. Det er mest PWA'er i vanilla JS og React, plus native iPhone-apps i SwiftUI (sideloadet med SideStore).
 
-## 🎩 Mentalisme og magi
-Apps der ser helt almindelige ud for tilskueren, men har en hemmelig effekt.
+📱 **Oversigt med ikoner:** [magi-apps-thyxos-projects.vercel.app](https://magi-apps-thyxos-projects.vercel.app). Den kan installeres som webapp.
+🤖 **Til agenter:** start i [AGENTS.md](AGENTS.md). Hele kataloget ligger i [projects.json](projects.json).
 
+## 📘 Guides
+| Guide | Indhold |
+|---|---|
+| [Magi](guides/magi.md) | Workflow og tankegang for magi-apps |
+| [iPhone-apps](guides/iphone-apps.md) | GitHub Actions → IPA → SideStore-source, hurtige builds |
+| [Webapps](guides/webapps.md) | Fix til den sorte bar i bunden, hemmelige menuer, bundark, PWA |
+| [Skabeloner](guides/skabeloner/) | `ios.yml`, `sidestore-apps.json`, `viewport-fix.js`, `CLAUDE.md` |
+
+## 🎩 Magi
+
+### iPhone-apps (SideStore)
 | App | Hvad den gør |
 |---|---|
-| [ClockPlus](https://github.com/Thyxo/ClockPlus) | Falsk iPhone-låseskærm, hvor klokken i hemmelighed kan stilles |
-| [Calcplus](https://github.com/Thyxo/Calcplus) | Lommeregner hvor `=` giver et forudbestemt tal |
-| [Stopwatchplus](https://github.com/Thyxo/Stopwatchplus) | Stopur der stopper på et forudbestemt tal |
-| [NoterPlus](https://github.com/Thyxo/NoterPlus) | Falsk Noter-app med forudsigelse, koblet til Calcplus |
-| [FakeGoogle](https://github.com/Thyxo/FakeGoogle) | Falsk Google-forside der opfanger det tilskueren søger |
-| [Ereolen](https://github.com/Thyxo/Ereolen) | E-bogsapp med H.C. Andersen-eventyr som rekvisit |
-| [digital-change (KameraPlus)](https://github.com/Thyxo/digital-change) | Kamera-app med skjult kortskift (SwiftUI) |
-| [Lie-Detector (MindTrace)](https://github.com/Thyxo/Lie-Detector) | Løgnedetektor med skjult vibration (SwiftUI) |
-| [MemdeckPlus](https://github.com/Thyxo/MemdeckPlus) | Lær og brug memorerede kortspil (React + TypeScript) |
-| [ForceApp](https://github.com/Thyxo/ForceApp) | Force-app |
+| [Mosaik](https://github.com/Thyxo/Mosaik) | Falsk Fotos-app. Zoomes der ud, danner billederne forudsigelsen |
+| [KameraPlus](https://github.com/Thyxo/digital-change) | Kamera-klon, hvor et blåt kort vises som rødt |
+| [MindTrace](https://github.com/Thyxo/Lie-Detector) | Magnet-løgnedetektor med skjult vibration |
+| [Penge Trick](https://github.com/Thyxo/Penge-trick) | En pengeseddel trækkes ud af skærmen (også webapp) |
+| [Number Reader](https://github.com/Thyxo/number-reader) | T9-tal → navn med kameraet (også webapp) |
+
+### Webapps
+| App | Hvad den gør |
+|---|---|
+| [Clock+](https://github.com/Thyxo/ClockPlus) | Falsk låseskærm, hvor klokken i hemmelighed kan stilles |
+| [Calc+](https://github.com/Thyxo/Calcplus) | Lommeregner hvor `=` giver et forudbestemt tal |
+| [Stopwatch+](https://github.com/Thyxo/Stopwatchplus) | Stopur der stopper på et forudbestemt tal |
+| [Noter+](https://github.com/Thyxo/NoterPlus) | Falsk Noter-app med forudsigelse, koblet til Calc+ |
+| [Notes](https://github.com/Thyxo/Notes-app) | Noter-klon med tvungen liste og falsk hjemmeskærm |
+| [Card Detector](https://github.com/Thyxo/Kort-detektor) | "Detektor" der lyser op ved det valgte kort |
+| [Magix Dices](https://github.com/Thyxo/Dice) | To 3D-terninger med skjult force |
+| [Memdeck+](https://github.com/Thyxo/MemdeckPlus) | Lær og brug memorerede kortspil |
+| [eReolen](https://github.com/Thyxo/Ereolen) | E-bogsapp med H.C. Andersen-eventyr som rekvisit |
+| [Fake Google](https://github.com/Thyxo/FakeGoogle) | Falsk Google-forside, der sender søgeordet til relæet |
+
+## ✅ Produktivitet
+| App | Hvad den gør |
+|---|---|
+| [Tactical Tracker](https://github.com/Thyxo/Tactical-Tracker) | Vane-tracker med taktisk operatør (iOS) |
+| [monizzz](https://github.com/Thyxo/monizzz) | Next.js + Prisma-app |
+
+## 🎮 Gaming
+| App | Hvad den gør |
+|---|---|
+| [Anomaly](https://github.com/Thyxo/Anomaly) | Gyserspil i browseren: dine egne rum bliver til overvågningskameraer |
+
+## ⛏️ Minecraft og Discord
+| App | Hvad den gør |
+|---|---|
+| [cell-manager](https://github.com/Thyxo/cell-manager) | Dashboard og Discord-bot til Minecraft-accounts og celler |
+| [FV-dage](https://github.com/Thyxo/FV-dage) | CellKeeper: forny celledage på FreakyVille for flere accounts |
+| [headless-client](https://github.com/Thyxo/headless-client) | Lokalt web-dashboard til Minecraft-bots (mineflayer) |
+| [Sleep-bot](https://github.com/Thyxo/Sleep-bot) | Discord-bot der afslutter et opkald efter en timer |
 
 ## 🎪 Events og virksomhed
 | App | Hvad den gør |
 |---|---|
 | [IllusionsApp](https://github.com/Thyxo/IllusionsApp) | Festivalprogram for ILLUSIONS 2026 i Horsens, virker offline |
-| [Cykeludlejning](https://github.com/Thyxo/Cykeludlejning) | Kontrakter, lager og priser til Samsø Cykeludlejning (React, Express, Prisma) |
-
-## ⛏️ Minecraft og Discord
-| App | Hvad den gør |
-|---|---|
-| [cell-manager](https://github.com/Thyxo/cell-manager) | Dashboard og Discord-bot til at styre Minecraft-accounts og celler |
-| [FV-dage](https://github.com/Thyxo/FV-dage) | CellKeeper: forny celledage på FreakyVille for flere accounts |
-| [headless-client](https://github.com/Thyxo/headless-client) | Lokalt web-dashboard til Minecraft-bots (mineflayer) |
-| [Sleep-bot](https://github.com/Thyxo/Sleep-bot) | Discord-bot der afslutter et opkald efter en timer |
-
-## 🎮 Spil
-| App | Hvad den gør |
-|---|---|
-| [Anomaly](https://github.com/Thyxo/Anomaly) | Gyserspil i browseren: dine egne rum bliver til overvågningskameraer |
+| [Cykeludlejning](https://github.com/Thyxo/Cykeludlejning) | Kontrakter, lager og priser til Samsø Cykeludlejning |
 
 ## 🛠️ Værktøjer og eksperimenter
 | App | Hvad den gør |
 |---|---|
-| [AppTester](https://github.com/Thyxo/AppTester) | PWA Launcher: åbner mine webapps som rigtige desktop-apps (Rust + Tauri) |
-| [monizzz](https://github.com/Thyxo/monizzz) | Next.js + Prisma-app |
-| [AirsoftApp](https://github.com/Thyxo/AirsoftApp) | iOS-app til airsoft: timer/bip og sætsæller |
+| [AppTester](https://github.com/Thyxo/AppTester) | PWA Launcher: åbner mine webapps som desktop-apps (Rust + Tauri) |
+| [AirsoftApp](https://github.com/Thyxo/AirsoftApp) | iOS-app til airsoft: timer og bip |
 | [Airsoft](https://github.com/Thyxo/Airsoft) | Airsoft Chronicles: blog og gear-anmeldelser |
 | [digispark](https://github.com/Thyxo/digispark) | Digispark-projekter |
-| [Yoker](https://github.com/Thyxo/Yoker) | Yoker |
 
 ## 🧱 Teknik
 ![JavaScript](https://img.shields.io/badge/-JavaScript-F7DF1E?logo=javascript&logoColor=black)

@@ -1,0 +1,11 @@
+{
+  "buildCommand": "cp projects.json viewer/projects.json",
+  "outputDirectory": "viewer",
+  "installCommand": "",
+  "framework": null,
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/projects.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

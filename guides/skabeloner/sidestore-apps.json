@@ -1,0 +1,31 @@
+{
+  "name": "APPNAVN",
+  "identifier": "dk.thyxo.appnavn.source",
+  "subtitle": "Kort beskrivelse",
+  "iconURL": "https://raw.githubusercontent.com/Thyxo/APPNAVN/main/icons/icon-512.png",
+  "website": "https://github.com/Thyxo/APPNAVN",
+  "apps": [
+    {
+      "name": "Visningsnavn",
+      "bundleIdentifier": "dk.thyxo.appnavn",
+      "developerName": "Thyxo",
+      "subtitle": "APPNAVN",
+      "localizedDescription": "Hvad appen gør.",
+      "iconURL": "https://raw.githubusercontent.com/Thyxo/APPNAVN/main/icons/icon-512.png",
+      "tintColor": "0A84FF",
+      "category": "utilities",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Samme tekst som i Info.plist."
+        }
+      },
+      "versions": [],
+      "version": "0.0.0",
+      "versionDate": "2026-01-01T00:00:00Z",
+      "downloadURL": "",
+      "size": 0
+    }
+  ],
+  "news": []
+}
