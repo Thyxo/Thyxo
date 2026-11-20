@@ -1,5 +1,5 @@
 // Network-first med cache som offline-fallback. Bump CACHE ved ændringer.
-const CACHE = 'thyxo-apps-v1';
+const CACHE = 'thyxo-apps-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
