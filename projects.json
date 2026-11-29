@@ -1,51 +1,535 @@
 {
-  "_om": "Kataloget over alle Thyxo-projekter. Én kilde til både vieweren (viewer/) og agenter. Ret her, push til main, så opdaterer https://thyxo-apps.vercel.app sig selv.",
-  "categories": [
-    { "id": "magi", "name": "Magi", "emoji": "🎩", "guide": "guides/magi.md" },
-    { "id": "produktivitet", "name": "Produktivitet", "emoji": "✅" },
-    { "id": "gaming", "name": "Gaming", "emoji": "🎮" },
-    { "id": "minecraft", "name": "Minecraft og Discord", "emoji": "⛏️" },
-    { "id": "events", "name": "Events og virksomhed", "emoji": "🎪" },
-    { "id": "vaerktoejer", "name": "Værktøjer og eksperimenter", "emoji": "🛠️" }
-  ],
-  "platforms": {
-    "ios": { "name": "iPhone-app (IPA)", "guide": "guides/iphone-apps.md" },
-    "web": { "name": "Webapp (PWA)", "guide": "guides/webapps.md" }
+ "_om": "Kataloget over alle Thyxo-projekter. Én kilde til både vieweren (viewer/) og agenter. Ret her, push til main, så opdaterer https://thyxo-apps.vercel.app sig selv.",
+ "categories": [
+  {
+   "id": "magi",
+   "name": "Magi",
+   "emoji": "🎩",
+   "guide": "guides/magi.md"
   },
-  "projects": [
-    { "repo": "Mosaik", "name": "Mosaik", "category": "magi", "platforms": ["ios"], "desc": "Falsk Fotos-app. Zoomes der helt ud, danner billederne forudsigelsen.", "sidestore": "https://raw.githubusercontent.com/Thyxo/Mosaik/main/sidestore/apps.json", "stack": "SwiftUI + UIKit, XcodeGen", "icon": "icons/apps/Mosaik.webp" },
-    { "repo": "digital-change", "name": "KameraPlus", "category": "magi", "platforms": ["ios"], "desc": "Kamera-klon hvor et blåt kort vises som rødt (Digital Flap).", "sidestore": "https://raw.githubusercontent.com/Thyxo/digital-change/main/sidestore/source.json", "web": "https://digital-flap-demo.vercel.app", "stack": "SwiftUI + Metal, XcodeGen", "icon": "icons/apps/digital-change.webp" },
-    { "repo": "Lie-Detector", "name": "MindTrace", "category": "magi", "platforms": ["ios"], "desc": "Magnet-løgnedetektor med skjult vibration.", "sidestore": "https://raw.githubusercontent.com/Thyxo/Lie-Detector/main/sidestore/source.json", "stack": "SwiftUI", "icon": "icons/apps/Lie-Detector.webp" },
-    { "repo": "Penge-trick", "name": "Penge Trick", "category": "magi", "platforms": ["ios", "web"], "desc": "En pengeseddel trækkes ud af skærmen.", "web": "https://penge-trick.vercel.app", "sidestore": "https://raw.githubusercontent.com/Thyxo/Penge-trick/main/sidestore/apps.json", "stack": "SwiftUI + vanilla JS", "icon": "icons/apps/Penge-trick.webp" },
-    { "repo": "number-reader", "name": "Number Reader", "category": "magi", "platforms": ["ios", "web"], "desc": "T9-tal scannes med kameraet og bliver til et navn.", "web": "https://number-reader-indol.vercel.app", "sidestore": "https://raw.githubusercontent.com/Thyxo/number-reader/main/sidestore/apps.json", "stack": "vanilla JS + tesseract.js, SwiftUI", "icon": "icons/apps/number-reader.webp" },
-    { "repo": "ClockPlus", "name": "Clock+", "category": "magi", "platforms": ["web"], "desc": "Falsk låseskærm, hvor klokken i hemmelighed kan stilles.", "web": "https://clockplus.vercel.app", "stack": "vanilla JS", "icon": "icons/apps/ClockPlus.webp" },
-    { "repo": "Calcplus", "name": "Calc+", "category": "magi", "platforms": ["web"], "desc": "Lommeregner hvor = giver et forudbestemt tal.", "web": "https://calcplus-thyxos-projects.vercel.app", "stack": "vanilla JS", "icon": "icons/apps/Calcplus.webp" },
-    { "repo": "Stopwatchplus", "name": "Stopwatch+", "category": "magi", "platforms": ["web"], "desc": "Stopur der stopper på et forudbestemt tal.", "web": "https://stopwatchplus.vercel.app", "stack": "vanilla JS", "icon": "icons/apps/Stopwatchplus.webp" },
-    { "repo": "NoterPlus", "name": "Noter+", "category": "magi", "platforms": ["web"], "desc": "Falsk Noter-app med Cryptext-forudsigelse, koblet til Calc+.", "web": "https://noterplus.vercel.app", "stack": "vanilla JS", "icon": "icons/apps/NoterPlus.webp" },
-    { "repo": "Notes-app", "name": "Notes", "category": "magi", "platforms": ["web"], "desc": "Noter-klon med tvungen liste og falsk hjemmeskærm (fakehome.js).", "web": "https://notes-app-two-rust-55.vercel.app", "stack": "vanilla JS", "icon": "icons/apps/Notes-app.webp" },
-    { "repo": "Kort-detektor", "name": "Card Detector", "category": "magi", "platforms": ["web"], "desc": "\"Detektor\" der lyser op ved det valgte kort via hemmelig knap.", "web": "https://card-detector-beta.vercel.app", "stack": "vanilla JS", "icon": "icons/apps/Kort-detektor.webp" },
-    { "repo": "Dice", "name": "Magix Dices", "category": "magi", "platforms": ["web"], "desc": "To 3D-terninger med skjult force.", "web": "https://magix-dices.vercel.app", "stack": "vanilla JS", "icon": "icons/apps/Dice.webp" },
-    { "repo": "MemdeckPlus", "name": "Memdeck+", "category": "magi", "platforms": ["web"], "desc": "Lær og brug memorerede kortspil.", "web": "https://memdeckplus.vercel.app", "stack": "React + TypeScript (Vite)", "icon": "icons/apps/MemdeckPlus.webp" },
-    { "repo": "Ereolen", "name": "eReolen", "category": "magi", "platforms": ["web"], "desc": "E-bogsapp med H.C. Andersen-eventyr som rekvisit.", "web": "https://ereolen.vercel.app", "stack": "vanilla JS", "icon": "icons/apps/Ereolen.webp" },
-    { "repo": "FakeGoogle", "name": "Fake Google", "category": "magi", "platforms": ["web"], "desc": "Falsk Google-forside der sender søgeordet til relæet.", "stack": "vanilla JS" },
-
-    { "repo": "Tactical-Tracker", "name": "Tactical Tracker", "category": "produktivitet", "platforms": ["ios"], "desc": "Vane-tracker med en taktisk operatør i stedet for et kæledyr.", "stack": "SwiftUI + widget" },
-    { "repo": "monizzz", "name": "monizzz", "category": "produktivitet", "platforms": ["web"], "desc": "Next.js + Prisma-app.", "stack": "Next.js, Prisma" },
-
-    { "repo": "Anomaly", "name": "Anomaly", "category": "gaming", "platforms": ["web"], "desc": "Gyserspil: dine egne rum bliver til overvågningskameraer.", "stack": "web" },
-
-    { "repo": "cell-manager", "name": "Cell Manager", "category": "minecraft", "platforms": ["web"], "desc": "Dashboard og Discord-bot til Minecraft-accounts og celler.", "stack": "Node" },
-    { "repo": "FV-dage", "name": "CellKeeper", "category": "minecraft", "platforms": ["web"], "desc": "Forny celledage på FreakyVille for flere accounts.", "stack": "Node" },
-    { "repo": "headless-client", "name": "Headless Client", "category": "minecraft", "platforms": ["web"], "desc": "Lokalt web-dashboard til Minecraft-bots (mineflayer).", "stack": "Node, mineflayer" },
-    { "repo": "Sleep-bot", "name": "Sleep-bot", "category": "minecraft", "platforms": [], "desc": "Discord-bot der afslutter et opkald efter en timer.", "stack": "Node" },
-
-    { "repo": "Cykeludlejning", "name": "Cykeludlejning", "category": "events", "platforms": ["web"], "desc": "Kontrakter, lager og priser til Samsø Cykeludlejning.", "stack": "React, Express, Prisma" },
-    { "repo": "IllusionsApp", "name": "ILLUSIONS 2026", "category": "events", "platforms": ["web"], "desc": "Festivalprogram, virker offline.", "stack": "PWA" },
-
-    { "repo": "AppTester", "name": "PWA Launcher", "category": "vaerktoejer", "platforms": [], "desc": "Åbner webapps som rigtige desktop-apps.", "stack": "Rust + Tauri" },
-    { "repo": "AirsoftApp", "name": "AirsoftApp", "category": "vaerktoejer", "platforms": ["ios"], "desc": "Timer/bip til airsoft.", "stack": "SwiftUI" },
-    { "repo": "Airsoft", "name": "Airsoft Chronicles", "category": "vaerktoejer", "platforms": ["web"], "desc": "Blog og gear-anmeldelser.", "stack": "web" },
-    { "repo": "digispark", "name": "Digispark", "category": "vaerktoejer", "platforms": [], "desc": "Digispark-projekter.", "stack": "Arduino" },
-    { "repo": "Thyxo", "name": "Thyxo (denne base)", "category": "vaerktoejer", "platforms": ["web"], "desc": "Guides, katalog og denne oversigt.", "stack": "vanilla JS" }
-  ]
+  {
+   "id": "produktivitet",
+   "name": "Produktivitet",
+   "emoji": "✅"
+  },
+  {
+   "id": "gaming",
+   "name": "Gaming",
+   "emoji": "🎮"
+  },
+  {
+   "id": "minecraft",
+   "name": "Minecraft og Discord",
+   "emoji": "⛏️"
+  },
+  {
+   "id": "events",
+   "name": "Events og virksomhed",
+   "emoji": "🎪"
+  },
+  {
+   "id": "vaerktoejer",
+   "name": "Værktøjer og eksperimenter",
+   "emoji": "🛠️"
+  }
+ ],
+ "platforms": {
+  "ios": {
+   "name": "iPhone-app (IPA)",
+   "guide": "guides/iphone-apps.md"
+  },
+  "web": {
+   "name": "Webapp (PWA)",
+   "guide": "guides/webapps.md"
+  }
+ },
+ "projects": [
+  {
+   "repo": "Mosaik",
+   "name": "Mosaik",
+   "category": "magi",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Falsk Fotos-app. Zoomes der helt ud, danner billederne forudsigelsen.",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/Mosaik/main/sidestore/apps.json",
+   "stack": "SwiftUI + UIKit, XcodeGen",
+   "icon": "icons/apps/Mosaik.webp",
+   "bundle": "dk.thyxo.mosaik",
+   "effect": "Tilskueren ser et helt almindeligt fotobibliotek. Når der zoomes helt ud, danner de ca. 2.600 små billeder forudsigelsen: et ansigt, et billede eller et navn.",
+   "steps": [
+    "Tilskueren vælger frit, fx en kendt person.",
+    "Navnet kommer ind via relæet (Fake Google, Noter+, en Genvej eller en medhjælper).",
+    "Mosaik henter et billede og bygger mosaikken på 1–3 sek. Et rødt 1-tal på Bibliotek viser, at den er klar.",
+    "Scroll lidt i \"dine\" billeder, og kniv så for at zoome helt ud."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Insta-Prediction",
+   "name": "Bio",
+   "category": "magi",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Tanken står i bioen på din ægte Instagram-profil.",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/Insta-Prediction/main/sidestore/apps.json",
+   "stack": "SwiftUI, relæ",
+   "icon": "icons/apps/Insta-Prediction.webp",
+   "bundle": "dk.thyxo.instaprediction",
+   "effect": "Tilskueren tænker frit på et ord, et kort eller et tal. De finder din rigtige Instagram-profil på deres egen telefon, og tanken står i bioen.",
+   "steps": [
+    "Log ind på Instagram i ⚙︎ (bioen gemmes som standard).",
+    "Tanken kommer ind via relæet, fx fra Fake Google.",
+    "Bio skriver den i din bio i baggrunden.",
+    "Tilskueren slår dig op på sin egen telefon. Slå øve-tilstand fra før et rigtigt show."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "digital-change",
+   "name": "KameraPlus",
+   "category": "magi",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Kamera-klon hvor et blåt kort vises som rødt (Digital Flap).",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/digital-change/main/sidestore/source.json",
+   "web": "https://digital-flap-demo.vercel.app",
+   "stack": "SwiftUI + Metal, XcodeGen",
+   "icon": "icons/apps/digital-change.webp",
+   "bundle": "dk.thyxo.kameraplus",
+   "effect": "Ser ud som iPhones Kamera med frontkameraet. Et blåt Bicycle Rider Back-kort vises live som det røde. Når der trykkes på kortet, afsløres det ægte blå kort med en bølge fra fingeren.",
+   "steps": [
+    "Hold et blåt Rider Back-kort op foran kameraet. Det ses som rødt.",
+    "Lad tilskueren bekræfte, at kortet er rødt på skærmen.",
+    "Tryk på kortet på skærmen. Det skifter til blåt.",
+    "Hemmelig menu: 5 tryk øverst til venstre. Hold 1 sek. = panik."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Lie-Detector",
+   "name": "MindTrace",
+   "category": "magi",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Magnet-løgnedetektor med skjult vibration.",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/Lie-Detector/main/sidestore/source.json",
+   "stack": "SwiftUI",
+   "icon": "icons/apps/Lie-Detector.webp",
+   "bundle": "dk.thyxo.mindtrace",
+   "effect": "Tilskueren gemmer en magnet (fx en mønt) i den ene hånd eller ingen af dem og svarer ja eller nej. Telefonen vibrerer i hemmelighed over magneten, og skærmen afslører Sandt eller Falsk.",
+   "steps": [
+    "Giv tilskueren magneten. Hænderne bag ryggen.",
+    "Spørg: \"Har du magneten i hånden?\"",
+    "Før telefonen over hånden. Den vibrerer kun hos dig, hvis magneten er der.",
+    "Afslør Sandt/Falsk på skærmen med lyd."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Penge-trick",
+   "name": "Penge Trick",
+   "category": "magi",
+   "platforms": [
+    "ios",
+    "web"
+   ],
+   "desc": "En pengeseddel trækkes ud af skærmen.",
+   "web": "https://penge-trick.vercel.app",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/Penge-trick/main/sidestore/apps.json",
+   "stack": "SwiftUI + vanilla JS",
+   "icon": "icons/apps/Penge-trick.webp",
+   "bundle": "dk.thyxo.pengetrick",
+   "effect": "Telefonen viser din egen hjemmeskærm, og en ægte pengeseddel trækkes ud af skærmen.",
+   "steps": [
+    "Tag et screenshot af din hjemmeskærm, og vælg det i panelet.",
+    "Vælg valør (eller en rutine med flere sedler).",
+    "Træk sedlen ud fra kanten, mens den rigtige seddel kommer frem bag telefonen.",
+    "Native-appen viser telefonens ægte statuslinje ovenpå."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "number-reader",
+   "name": "Number Reader",
+   "category": "magi",
+   "platforms": [
+    "ios",
+    "web"
+   ],
+   "desc": "T9-tal scannes med kameraet og bliver til et navn.",
+   "web": "https://number-reader-indol.vercel.app",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/number-reader/main/sidestore/apps.json",
+   "stack": "vanilla JS + tesseract.js, SwiftUI",
+   "icon": "icons/apps/number-reader.webp",
+   "bundle": "dk.thyxo.numberreader",
+   "effect": "Tilskueren skriver et navn med tallene på en numerisk blok. Du peger kameraet mod tallene, og appen afkoder dem til navnet.",
+   "steps": [
+    "Tilskueren tænker på en kendt person og taster navnet som T9-tal.",
+    "Tryk over nummeret for at scanne med kameraet.",
+    "Navnet står diskret i fanernes tekst eller på en peek-skærm (✱).",
+    "Hemmeligt panel: 5 hurtige tryk øverst til højre."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "ClockPlus",
+   "name": "Clock+",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Falsk låseskærm, hvor klokken i hemmelighed kan stilles.",
+   "web": "https://clockplus.vercel.app",
+   "stack": "vanilla JS",
+   "icon": "icons/apps/ClockPlus.webp",
+   "effect": "Ligner iPhonens låseskærm. Klokken kan i hemmelighed stilles frem, tilbage eller til et bestemt tidspunkt.",
+   "steps": [
+    "Safari → Del → Føj til hjemmeskærm (navnet er \"Ur\").",
+    "I panelet vælges samme baggrund som din rigtige låseskærm.",
+    "Vis låseskærmen. Klokken står på det tidspunkt, du har valgt."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Calcplus",
+   "name": "Calc+",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Lommeregner hvor = giver et forudbestemt tal.",
+   "web": "https://calcplus-thyxos-projects.vercel.app",
+   "stack": "vanilla JS",
+   "icon": "icons/apps/Calcplus.webp",
+   "effect": "Ligner iPhonens lommeregner. Når tilskueren trykker =, bliver resultatet det tal, du har valgt på forhånd.",
+   "steps": [
+    "Vælg tallet i panelet (eller få det fra Noter+).",
+    "Lad tilskueren regne frit.",
+    "Ved = står dit tal."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Stopwatchplus",
+   "name": "Stopwatch+",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Stopur der stopper på et forudbestemt tal.",
+   "web": "https://stopwatchplus.vercel.app",
+   "stack": "vanilla JS",
+   "icon": "icons/apps/Stopwatchplus.webp",
+   "effect": "Ligner stopuret i Ur-appen. Tallet ved Stop (eller ved hver Runde) bliver det, du har valgt på forhånd. Tilskueren starter og stopper selv.",
+   "steps": [
+    "Vælg tallet i panelet.",
+    "Tilskueren starter og stopper uret.",
+    "Tiden ved Stop er dit tal."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "NoterPlus",
+   "name": "Noter+",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Falsk Noter-app med Cryptext-forudsigelse, koblet til Calc+.",
+   "web": "https://noterplus.vercel.app",
+   "stack": "vanilla JS",
+   "icon": "icons/apps/NoterPlus.webp",
+   "effect": "Ligner Noter. En \"håndskrevet\" note viser et tal, men vendes telefonen, står der tilskuerens navn. Koblet til Calc+.",
+   "steps": [
+    "Tilskueren siger et navn. Tryk ny note, og tast det. Det tegnes som håndskrift på langs.",
+    "Tryk tilbage. Navnet bliver til et tal, som sendes til Calc+.",
+    "Lommeregneren tvinger tallet. Vend telefonen, så står navnet."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Notes-app",
+   "name": "Notes",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Noter-klon med tvungen liste og falsk hjemmeskærm (fakehome.js).",
+   "web": "https://notes-app-two-rust-55.vercel.app",
+   "stack": "vanilla JS",
+   "icon": "icons/apps/Notes-app.webp",
+   "effect": "Ligner Noter. En liste med 100 ord, hvor det forudsagte ord altid står på det nummer, tilskueren vælger.",
+   "steps": [
+    "Vælg ordliste og forudsigelse i performer-menuen (3 tryk på navigationsbjælken).",
+    "Tilskueren vælger et tal, fx via swipes på den falske hjemmeskærm.",
+    "Åbn noten. Ordet på deres nummer er forudsigelsen."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Kort-detektor",
+   "name": "Card Detector",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "\"Detektor\" der lyser op ved det valgte kort via hemmelig knap.",
+   "web": "https://card-detector-beta.vercel.app",
+   "stack": "vanilla JS",
+   "icon": "icons/apps/Kort-detektor.webp",
+   "effect": "Ligner en detektor, man holder hen over spillekort. Den registrerer intet. Buerne tænder, når du trykker på en usynlig hemmelig knap.",
+   "steps": [
+    "Før telefonen hen over kortene.",
+    "Ved det rigtige kort: tryk diskret lige til højre for den runde knap.",
+    "Buerne tænder med stigende bip og en \"fundet\"-tone.",
+    "Hemmelig menu: 5 hurtige tryk øverst til højre."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Dice",
+   "name": "Magix Dices",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "To 3D-terninger med skjult force.",
+   "web": "https://magix-dices.vercel.app",
+   "stack": "vanilla JS",
+   "icon": "icons/apps/Dice.webp",
+   "effect": "To realistiske røde 3D-terninger. For tilskueren er det en almindelig terning-app, men du bestemmer resultatet.",
+   "steps": [
+    "Vælg resultatet i den hemmelige menu.",
+    "Tilskueren trykker, og terningerne ruller.",
+    "Summen er den, du har valgt."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "MemdeckPlus",
+   "name": "Memdeck+",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Lær og brug memorerede kortspil.",
+   "web": "https://memdeckplus.vercel.app",
+   "stack": "React + TypeScript (Vite)",
+   "icon": "icons/apps/MemdeckPlus.webp",
+   "effect": "Værktøj til at lære, huske og bruge memorerede kortspil (stacks). Virker offline.",
+   "steps": [
+    "Vælg en stack (fx Mnemonica).",
+    "Øv kort → position og position → kort.",
+    "Brug den som opslag under tricks."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Ereolen",
+   "name": "eReolen",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "E-bogsapp med H.C. Andersen-eventyr som rekvisit.",
+   "web": "https://ereolen.vercel.app",
+   "stack": "vanilla JS",
+   "icon": "icons/apps/Ereolen.webp",
+   "effect": "Ligner en dansk biblioteks-e-bogsapp med 9 H.C. Andersen-eventyr. Du kender det lange ord, tilskueren vælger.",
+   "steps": [
+    "Tilskueren åbner en bog og vælger et af de længste ord på en tilfældig side.",
+    "De åbner den bog, hvis titel starter med samme bogstav.",
+    "Du kender nu ordet via titlen eller den skjulte peek.",
+    "Kicker: ordet står i bogens forord."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "FakeGoogle",
+   "name": "Fake Google",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Falsk Google-forside der sender søgeordet til relæet.",
+   "stack": "vanilla JS",
+   "effect": "Ligner Googles mobil-forside. Tilskuerens søgning sendes til relæet, og de lander på den ægte Google.",
+   "steps": [
+    "Åbn siden på tilskuerens telefon.",
+    "De søger og trykker Søg.",
+    "Du ser ordet på peek.html eller i dine apps via relæet."
+   ],
+   "screenshots": []
+  },
+  {
+   "repo": "Tactical-Tracker",
+   "name": "Tactical Tracker",
+   "category": "produktivitet",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Vane-tracker med en taktisk operatør i stedet for et kæledyr.",
+   "stack": "SwiftUI + widget",
+   "icon": "icons/apps/Tactical-Tracker.webp",
+   "bundle": "com.thyxo.tacticaltracker",
+   "sidestore": "https://github.com/Thyxo/Tactical-Tracker/releases/download/latest/source.json",
+   "screenshots": []
+  },
+  {
+   "repo": "Seal-Life",
+   "name": "Sælliv",
+   "category": "produktivitet",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Blid vane-tracker med en sæl som kæledyr.",
+   "sidestore": "https://github.com/Thyxo/Seal-Life/releases/download/latest/source.json",
+   "stack": "SwiftUI + widget",
+   "icon": "icons/apps/Seal-Life.webp",
+   "bundle": "com.thyxo.seallife",
+   "screenshots": []
+  },
+  {
+   "repo": "monizzz",
+   "name": "monizzz",
+   "category": "produktivitet",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Next.js + Prisma-app.",
+   "stack": "Next.js, Prisma",
+   "screenshots": []
+  },
+  {
+   "repo": "Anomaly",
+   "name": "Anomaly",
+   "category": "gaming",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Gyserspil: dine egne rum bliver til overvågningskameraer.",
+   "stack": "web",
+   "screenshots": []
+  },
+  {
+   "repo": "cell-manager",
+   "name": "Cell Manager",
+   "category": "minecraft",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Dashboard og Discord-bot til Minecraft-accounts og celler.",
+   "stack": "Node",
+   "screenshots": []
+  },
+  {
+   "repo": "FV-dage",
+   "name": "CellKeeper",
+   "category": "minecraft",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Forny celledage på FreakyVille for flere accounts.",
+   "stack": "Node",
+   "screenshots": []
+  },
+  {
+   "repo": "headless-client",
+   "name": "Headless Client",
+   "category": "minecraft",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Lokalt web-dashboard til Minecraft-bots (mineflayer).",
+   "stack": "Node, mineflayer",
+   "screenshots": []
+  },
+  {
+   "repo": "Sleep-bot",
+   "name": "Sleep-bot",
+   "category": "minecraft",
+   "platforms": [],
+   "desc": "Discord-bot der afslutter et opkald efter en timer.",
+   "stack": "Node",
+   "screenshots": []
+  },
+  {
+   "repo": "Cykeludlejning",
+   "name": "Cykeludlejning",
+   "category": "events",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Kontrakter, lager og priser til Samsø Cykeludlejning.",
+   "stack": "React, Express, Prisma",
+   "screenshots": []
+  },
+  {
+   "repo": "IllusionsApp",
+   "name": "ILLUSIONS 2026",
+   "category": "events",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Festivalprogram, virker offline.",
+   "stack": "PWA",
+   "screenshots": []
+  },
+  {
+   "repo": "AppTester",
+   "name": "PWA Launcher",
+   "category": "vaerktoejer",
+   "platforms": [],
+   "desc": "Åbner webapps som rigtige desktop-apps.",
+   "stack": "Rust + Tauri",
+   "screenshots": []
+  },
+  {
+   "repo": "AirsoftApp",
+   "name": "AirsoftApp",
+   "category": "vaerktoejer",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Timer/bip til airsoft.",
+   "stack": "SwiftUI",
+   "screenshots": []
+  },
+  {
+   "repo": "Airsoft",
+   "name": "Airsoft Chronicles",
+   "category": "vaerktoejer",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Blog og gear-anmeldelser.",
+   "stack": "web",
+   "screenshots": []
+  },
+  {
+   "repo": "digispark",
+   "name": "Digispark",
+   "category": "vaerktoejer",
+   "platforms": [],
+   "desc": "Digispark-projekter.",
+   "stack": "Arduino",
+   "screenshots": []
+  },
+  {
+   "repo": "Thyxo",
+   "name": "Thyxo (denne base)",
+   "category": "vaerktoejer",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Guides, katalog og denne oversigt.",
+   "stack": "vanilla JS",
+   "screenshots": []
+  }
+ ],
+ "_screenshots": "Screenshots: læg billeder i viewer/shots/<repo>/ (webp, ca. 600 px brede) og skriv stierne i 'screenshots', fx [\"shots/Mosaik/1.webp\"]."
 }

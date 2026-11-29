@@ -20,6 +20,7 @@ Denne repo er **referencebasen** for alle Thyxo-projekter. Link til den (`https:
 - **Push til `main` = udgivelse.** Vercel deployer webapps, og GitHub Actions bygger IPA'er. Hent `main` før du pusher, for CI committer selv (SideStore-source).
 - **Rigtige ikoner.** App-ikonet ligger i repoet (`icons/icon-512.png` for webapps, `Assets.xcassets/AppIcon.appiconset/icon-1024.png` for iOS). Generér det aldrig på ny uden at blive bedt om det.
 - **Når en ny app er færdig:** tilføj den i `projects.json` og læg ikonet i `viewer/icons/apps/<repo>.webp` (120 px). Så kommer den med i oversigten.
+- **Forklaring og screenshots:** hver app i `projects.json` kan have `effect` (effekten i et par sætninger), `steps` (trin til rutinen) og `screenshots`. Screenshots lægges i `viewer/shots/<repo>/1.webp, 2.webp …` (webp, ca. 600 px brede, iPhone-format) og skrives som `"screenshots": ["shots/<repo>/1.webp"]`. Bundle-id skrives i `bundle`. Versionen hentes live fra SideStore-sourcen.
 
 ## Oversigten (viewer)
 

@@ -2,171 +2,314 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f5f1">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0d0c">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Thyxo">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <title>Thyxo</title>
 <style>
 :root{
-  --bg:#f6f5f1; --ink:#161614; --gray:#7b7a74; --faint:#b9b7ae; --line:#e3e1d9; --hover:#eeece6; --red:#c8281e;
+  --bg:#000; --text:#fff; --gray:rgba(235,235,245,.6); --gray2:rgba(235,235,245,.38); --card:#1c1c1e; --fill:#2c2c2e; --sep:rgba(84,84,88,.6); --blue:#0a84ff;
+  --glass:rgba(32,32,36,.78); --glass-line:rgba(255,255,255,.12);
   --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px);
   --safe-left:env(safe-area-inset-left,0px); --safe-right:env(safe-area-inset-right,0px);
-  --serif:"Instrument Serif",Georgia,serif; --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
-@media (prefers-color-scheme:dark){:root{--bg:#0d0d0c;--ink:#ecebe6;--gray:#8a8983;--faint:#4a4945;--line:#22221f;--hover:#171715;--red:#ff5a4e}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:var(--app-h,100%);margin:0;overflow:hidden;background:var(--bg);color:var(--ink);overscroll-behavior:none;
-  font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
-::selection{background:var(--red);color:#fff}
-#scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  padding:calc(56px + var(--safe-top)) calc(20px + var(--safe-right)) calc(64px + var(--safe-bottom)) calc(20px + var(--safe-left))}
-.wrap{max-width:620px;margin:0 auto}
-a{color:inherit}
+html,body{height:var(--app-h,100%);margin:0;overflow:hidden;background:var(--bg);color:var(--text);overscroll-behavior:none;
+  font:17px/1.3 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+#stage{position:fixed;left:0;right:0;top:0;height:var(--app-h,100%);overflow:hidden;contain:paint}
+.view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:calc(var(--safe-top) + 12px) calc(16px + var(--safe-right)) calc(var(--safe-bottom) + 120px) calc(16px + var(--safe-left));
+  transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .3s}
+.wrap{max-width:640px;margin:0 auto}
 
-header .who{font-weight:500}
-header .role{color:var(--gray)}
-.lede{font-family:var(--serif);font-size:34px;line-height:1.1;letter-spacing:-.3px;margin:44px 0 0;font-weight:400}
-.lede em{color:var(--red)}
-.meta{margin-top:18px;color:var(--gray);font-size:14px}
-.meta a{text-decoration-color:var(--faint);text-underline-offset:3px}
+/* glas-knapper øverst */
+.top{display:flex;justify-content:space-between;align-items:center;height:52px;margin-top:4px}
+.pill{display:flex;align-items:center;height:52px;border-radius:26px;background:var(--glass);border:.5px solid var(--glass-line);
+  -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+.pill > *{width:56px;height:52px;display:grid;place-items:center}
+.pill svg{width:26px;height:26px}
+h1{font-size:40px;font-weight:700;letter-spacing:.2px;margin:26px 4px 18px}
+.sec{font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--gray);margin:26px 8px 10px}
+.sec:first-of-type{margin-top:0}
 
-nav{display:flex;gap:18px;margin:52px 0 0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);
-  position:sticky;top:calc(-56px - var(--safe-top));background:var(--bg);z-index:2}
-nav::-webkit-scrollbar{display:none}
-nav button{flex:none;background:none;border:0;padding:10px 0 11px;font:inherit;font-size:14px;color:var(--gray);cursor:pointer;border-bottom:1.5px solid transparent;margin-bottom:-1px}
-nav button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
-nav sup{font-family:var(--mono);font-size:10px;margin-left:2px;color:var(--faint)}
+/* app-kort som i SideStore */
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card{display:flex;align-items:center;gap:16px;width:100%;padding:16px 16px 16px 16px;border-radius:30px;background:var(--tint,var(--card));text-align:left;transition:transform .15s}
+.card:active{transform:scale(.98)}
+.ic{flex:none;width:68px;height:68px;border-radius:16px;object-fit:cover;background:var(--fill);box-shadow:0 0 0 .5px rgba(255,255,255,.14);
+  display:grid;place-items:center;font-size:24px;font-weight:700;color:var(--gray)}
+.txt{flex:1;min-width:0}
+.nm{font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:15px;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.tiny{font-size:11.5px;color:var(--gray2);letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;text-transform:uppercase}
+.run{flex:none;min-width:80px;height:40px;padding:0 18px;border-radius:20px;background:var(--btn,var(--fill));font-weight:600;font-size:17px;display:grid;place-items:center}
+.empty{color:var(--gray);text-align:center;padding:48px 0}
 
-section{margin-top:44px}
-.label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:var(--gray);margin:0 0 6px}
-ul{list-style:none;margin:0;padding:0}
-li{border-top:1px solid var(--line)}
-li:last-child{border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:12px 4px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:8px}
-@media (hover:hover){.row:hover{background:var(--hover)}}
-.ic{width:40px;height:40px;border-radius:10px;object-fit:cover;display:grid;place-items:center;background:var(--hover);
-  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);font-family:var(--mono);font-size:12px;color:var(--gray)}
-.nm{display:block;font-weight:500;line-height:1.3}
-.ds{display:block;color:var(--gray);font-size:14px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tags{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.3px;white-space:nowrap}
-.more{display:none;padding:2px 4px 16px 58px;font-size:14px}
-li.open .more{display:block}
-li.open .ds{white-space:normal}
-.more .stack{color:var(--gray);font-family:var(--mono);font-size:11.5px;margin:0 0 10px}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px}
-.links a,.links button{background:none;border:0;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:3px;cursor:pointer}
-.links a:hover,.links button:hover{text-decoration-color:var(--ink)}
-.empty{color:var(--gray);padding:24px 0}
+/* fanebjælke */
+.tabbar{position:fixed;left:0;right:0;bottom:calc(var(--safe-bottom) + 8px);display:flex;gap:10px;justify-content:center;padding:0 14px;z-index:20;
+  transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.tabs{display:flex;padding:5px;border-radius:36px;flex:1;max-width:470px}
+.tab{flex:1;height:62px;border-radius:31px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:500;color:var(--text)}
+.tab svg{width:27px;height:27px}
+.tab[aria-selected=true]{background:rgba(255,255,255,.12);color:var(--blue)}
+.searchbtn{width:72px;height:72px;border-radius:36px;display:grid;place-items:center;flex:none}
+.searchbtn svg{width:30px;height:30px}
+.searchbox{display:none;margin:-6px 0 18px}
+.searchbox.on{display:block}
+.searchbox input{width:100%;height:44px;border-radius:12px;border:0;padding:0 14px;background:var(--card);color:var(--text);font:inherit;outline:none;-webkit-user-select:text;user-select:text}
 
-.search{display:block;width:100%;margin-top:28px;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;border-radius:0}
-.search::placeholder{color:var(--faint)}
-.search:focus{border-color:var(--ink)}
-
-footer{margin-top:64px;color:var(--gray);font-size:14px}
-footer ul li{border:0;padding:3px 0}
-footer ul li a{color:var(--ink);text-decoration-color:var(--faint);text-underline-offset:3px}
-.toast{position:fixed;left:50%;bottom:calc(28px + var(--safe-bottom));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);
-  padding:8px 14px;border-radius:8px;font-size:13px;transition:.2s;pointer-events:none}
+/* detaljeside */
+#detail{transform:translateX(100%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.9,.25,1),visibility 0s .42s;background:var(--bg);z-index:30;padding-top:0}
+body.detail #detail{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.9,.25,1)}
+body.detail #home{transform:translateX(-22%);opacity:.4}
+body.detail .tabbar{transform:translateY(140%)}
+.hero{margin:0 calc(-16px - var(--safe-right)) 0 calc(-16px - var(--safe-left));padding:calc(var(--safe-top) + 12px) calc(16px + var(--safe-right)) 26px calc(16px + var(--safe-left));
+  background:linear-gradient(180deg,var(--tint,#1c1c1e) 0%,var(--tint,#1c1c1e) 55%,#000 100%)}
+.back{width:48px;height:48px;border-radius:24px}
+.back svg{width:24px;height:24px}
+.head{display:flex;gap:18px;align-items:center;margin-top:22px}
+.head .ic{width:112px;height:112px;border-radius:26px;font-size:36px}
+.head h2{margin:0;font-size:28px;font-weight:700;line-height:1.15}
+.head p{margin:4px 0 0;color:var(--gray);font-size:15px}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{height:46px;padding:0 20px;border-radius:23px;background:var(--btn,var(--fill));font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.btn.alt{background:rgba(255,255,255,.1)}
+.box{background:var(--card);border-radius:22px;padding:16px 18px;margin-top:14px}
+.box h3{margin:0 0 8px;font-size:20px}
+.box p{margin:0;color:rgba(235,235,245,.85);font-size:16px;line-height:1.45}
+ol{margin:0;padding:0;list-style:none;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:12px;padding:9px 0;font-size:16px;line-height:1.4;color:rgba(235,235,245,.85)}
+ol li + li{border-top:.5px solid var(--sep)}
+ol li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:12px;background:var(--btn,var(--fill));color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:none;width:58%;max-width:240px;aspect-ratio:9/19.5;object-fit:cover;border-radius:20px;scroll-snap-align:start;background:var(--fill);box-shadow:0 0 0 .5px rgba(255,255,255,.14)}
+.noshots{border:1.5px dashed rgba(255,255,255,.18);border-radius:16px;padding:22px;text-align:center;color:var(--gray);font-size:15px}
+.rows .r{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:16px}
+.rows .r + .r{border-top:.5px solid var(--sep)}
+.rows .r span:last-child{color:var(--gray);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-user-select:text;user-select:text}
+.toast{position:fixed;left:50%;top:calc(var(--safe-top) + 14px);transform:translate(-50%,-30px);opacity:0;z-index:50;padding:12px 18px;border-radius:22px;font-size:15px;font-weight:500;transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;place-items:center;padding:calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 20px)}
+.lightbox.on{display:grid}
+.lightbox img{max-width:100%;max-height:100%;border-radius:24px}
 </style>
 </head>
 <body>
-<div id="scroll"><div class="wrap">
-  <header>
-    <div class="who">Thyxo</div>
-    <div class="role">Apps, rekvisitter og eksperimenter</div>
-    <p class="lede">Apps der ligner dem, du kender. <em>Indtil de ikke gør.</em></p>
-    <p class="meta"><span id="count">…</span> · <a href="https://github.com/Thyxo">github.com/Thyxo</a></p>
-  </header>
-
-  <nav id="tabs" aria-label="Kategorier"></nav>
-  <input class="search" id="q" type="search" placeholder="Søg" autocomplete="off" aria-label="Søg">
-  <main id="list"></main>
-
-  <footer>
-    <div class="label"><span>Guides</span></div>
-    <ul>
-      <li><a href="https://github.com/Thyxo/Thyxo/blob/main/guides/magi.md">Magi: workflow og tankegang</a></li>
-      <li><a href="https://github.com/Thyxo/Thyxo/blob/main/guides/iphone-apps.md">iPhone-apps: Actions og SideStore</a></li>
-      <li><a href="https://github.com/Thyxo/Thyxo/blob/main/guides/webapps.md">Webapps: bundbar, menuer og PWA</a></li>
-      <li><a href="https://github.com/Thyxo/Thyxo/blob/main/AGENTS.md">AGENTS.md</a></li>
-    </ul>
-  </footer>
+<div id="stage">
+<div class="view" id="home"><div class="wrap">
+  <div class="top">
+    <div class="pill">
+      <a href="https://github.com/Thyxo" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></a>
+      <button data-tab="guides" aria-label="Guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.7"/><circle cx="12" cy="18.2" r=".6" fill="currentColor"/></svg></button>
+    </div>
+    <div class="pill">
+      <button id="filter" aria-label="Filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 9h9M9 12.2h6M10.7 15.4h2.6"/></svg></button>
+    </div>
+  </div>
+  <h1 id="title">Magi</h1>
+  <div class="searchbox" id="searchbox"><input id="q" type="search" placeholder="Søg i apps" autocomplete="off"></div>
+  <div id="list"></div>
 </div></div>
-<div class="toast" id="toast"></div>
+
+<div class="view" id="detail"><div class="wrap" id="detailBody"></div></div>
+</div>
+
+<nav class="tabbar">
+  <div class="tabs pill" role="tablist">
+    <button class="tab" role="tab" data-tab="magi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 16.5l-1.8-5.2L5 9.5l5.2-1.8z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" opacity=".7"/></svg>Magi</button>
+    <button class="tab" role="tab" data-tab="andre"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l9.2 4.6-9.2 4.6-9.2-4.6z"/><path d="M3.6 11.2L12 15.4l8.4-4.2 .8.4-9.2 4.6-9.2-4.6z" opacity=".75"/><path d="M3.6 15.4L12 19.6l8.4-4.2.8.4L12 20.4l-9.2-4.6z" opacity=".5"/></svg>Apps</button>
+    <button class="tab" role="tab" data-tab="kilder"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="7" width="4" height="13" rx="1" opacity=".8"/><rect x="15" y="3" width="2.6" height="17" rx="1" opacity=".65"/><rect x="18.6" y="9" width="2.4" height="11" rx="1" opacity=".5"/></svg>Kilder</button>
+    <button class="tab" role="tab" data-tab="guides"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 3h5.5A1.5 1.5 0 0 1 20 4.5v14a1.5 1.5 0 0 1-1.5 1.5H13z" opacity=".65"/></svg>Guides</button>
+  </div>
+  <button class="searchbtn pill" id="searchbtn" aria-label="Søg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+</nav>
+<div class="toast pill" id="toast"></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
 const $ = id => document.getElementById(id);
-const TAG = { ios: 'IPA', web: 'WEB' };
-let data = { categories: [], projects: [] }, cat = 'alle';
-try { cat = localStorage.getItem('thyxo:cat') || 'alle'; } catch (e) {}
-
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const mono = n => n.replace(/[^A-Za-zÆØÅæøå0-9 ]/g, '').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-const icon = p => p.icon
-  ? `<img class="ic" src="${esc(p.icon)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ic',textContent:'${esc(mono(p.name))}'}))">`
-  : `<span class="ic">${esc(mono(p.name))}</span>`;
+const host = u => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const GUIDES = [
+  { name: 'Magi', sub: 'Workflow og tankegang', file: 'guides/magi.md', icon: 'magi' },
+  { name: 'iPhone-apps', sub: 'GitHub Actions → IPA → SideStore', file: 'guides/iphone-apps.md', icon: 'ios' },
+  { name: 'Webapps', sub: 'Sort bar i bunden, menuer, PWA', file: 'guides/webapps.md', icon: 'web' },
+  { name: 'AGENTS.md', sub: 'Start her for agenter', file: 'AGENTS.md', icon: 'agent' },
+];
+const FILTERS = [['alle', 'Alle'], ['ios', 'Kun iPhone'], ['web', 'Kun web']];
+let data = { categories: [], projects: [] }, tab = 'magi', filter = 'alle';
+const tints = {}, versions = {};
+try { tab = localStorage.getItem('thyxo:tab') || 'magi'; } catch (e) {}
 
-function item(p) {
-  const L = [];
-  if (p.web) L.push(`<a href="${esc(p.web)}" target="_blank" rel="noopener">Åbn ↗</a>`);
-  if (p.sidestore) {
-    L.push(`<a href="sidestore://source?url=${encodeURIComponent(p.sidestore)}">Tilføj i SideStore</a>`);
-    L.push(`<button data-copy="${esc(p.sidestore)}">Kopiér source</button>`);
-  }
-  L.push(`<a href="https://github.com/Thyxo/${esc(p.repo)}" target="_blank" rel="noopener">GitHub ↗</a>`);
-  return `<li data-repo="${esc(p.repo)}"><button class="row" aria-expanded="false">${icon(p)}
-    <span><span class="nm">${esc(p.name)}</span><span class="ds">${esc(p.desc)}</span></span>
-    <span class="tags">${(p.platforms || []).map(x => TAG[x]).join(' · ')}</span></button>
-    <div class="more">${p.stack ? `<p class="stack">${esc(p.stack)}</p>` : ''}<div class="links">${L.join('')}</div></div></li>`;
+/* ---------- farve fra ikonet (som SideStore) ---------- */
+function tintFrom(img) {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 24;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, 24, 24);
+    const d = x.getImageData(0, 0, 24, 24).data; let r = 0, g = 0, b = 0, w = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      const R = d[i], G = d[i+1], B = d[i+2], mx = Math.max(R, G, B), mn = Math.min(R, G, B);
+      const k = (d[i+3] / 255) * (0.15 + (mx - mn) / 255 * 2);
+      r += R * k; g += G * k; b += B * k; w += k;
+    }
+    if (!w) return null;
+    return [r / w, g / w, b / w];
+  } catch (e) { return null; }
 }
-const block = (label, ps) => `<section><div class="label"><span>${esc(label)}</span><span>${String(ps.length).padStart(2, '0')}</span></div><ul>${ps.map(item).join('')}</ul></section>`;
+function tintVars(rgb) {
+  if (!rgb) return '';
+  const [r, g, b] = rgb, l = (Math.max(r, g, b) + Math.min(r, g, b)) / 2, s = Math.max(r, g, b) - Math.min(r, g, b);
+  const k = s < 30 ? 0.22 : l > 170 ? 0.42 : 0.38;              // kort: mørk udgave af ikonfarven
+  const card = [r, g, b].map(v => Math.round(16 + v * k));
+  const kb = s < 30 ? 0.34 : 0.7;                                  // knap: lysere udgave
+  const btn = [r, g, b].map(v => Math.round(30 + v * kb));
+  return `--tint:rgb(${card});--btn:rgb(${btn})`;
+}
+function applyTint(repo) {
+  const v = tintVars(tints[repo]); if (!v) return;
+  const [t, b] = v.split(';').map(x => x.split(':')[1]);
+  document.querySelectorAll(`[data-tint="${CSS.escape(repo)}"]`).forEach(el => { el.style.setProperty('--tint', t); el.style.setProperty('--btn', b); });
+}
+function icon(p) {
+  return p.icon
+    ? `<img class="ic" src="${esc(p.icon)}" alt="" data-repo="${esc(p.repo)}" onload="iconLoaded(this)" onerror="this.outerHTML='<span class=ic>${esc(mono(p.name))}</span>'">`
+    : `<span class="ic">${esc(mono(p.name))}</span>`;
+}
+window.iconLoaded = img => { const r = img.dataset.repo; if (!(r in tints)) { tints[r] = tintFrom(img); } applyTint(r); };
+
+/* ---------- version fra SideStore-source ---------- */
+function loadVersion(p) {
+  if (!p.sidestore || !p.sidestore.startsWith('https://raw.githubusercontent.com/') || p.repo in versions) return;
+  versions[p.repo] = null;
+  fetch(p.sidestore, { cache: 'no-cache' }).then(r => r.json()).then(s => {
+    const a = (s.apps || []).find(a => !p.bundle || a.bundleIdentifier === p.bundle) || (s.apps || [])[0];
+    if (!a) return;
+    versions[p.repo] = { v: (a.versions && a.versions[0] && a.versions[0].version) || a.version, bundle: a.bundleIdentifier };
+    document.querySelectorAll(`[data-ver="${CSS.escape(p.repo)}"]`).forEach(el => el.textContent = subline(p));
+  }).catch(() => {});
+}
+function subline(p) {
+  const v = versions[p.repo];
+  if (p.platforms?.includes('ios')) return `${v?.v || 'IPA'} - ${v?.bundle || p.bundle || 'SideStore'}`;
+  if (p.web) return `Web - ${host(p.web)}`;
+  return `GitHub - Thyxo/${p.repo}`;
+}
+const action = p => p.platforms?.includes('ios') && p.sidestore ? 'Hent' : p.web ? 'Åbn' : 'Se';
+
+/* ---------- forsiden ---------- */
+const card = p => `<div class="card" data-tint="${esc(p.repo)}" style="${tintVars(tints[p.repo])}" role="button" tabindex="0" data-open="${esc(p.repo)}">
+  ${icon(p)}<div class="txt"><div class="nm">${esc(p.name)}</div><div class="sub" data-ver="${esc(p.repo)}">${esc(subline(p))}</div>
+  <div class="tiny">${esc(p.stack || '')}</div></div><span class="run">${action(p)}</span></div>`;
 
 function render() {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === tab));
   const q = $('q').value.trim().toLowerCase();
-  const hit = p => !q || [p.name, p.repo, p.desc, p.stack].join(' ').toLowerCase().includes(q);
-  const n = id => data.projects.filter(p => id === 'alle' || p.category === id).length;
-  $('tabs').innerHTML = [{ id: 'alle', name: 'Alle' }, ...data.categories]
-    .map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === cat}">${esc(c.name)}<sup>${n(c.id)}</sup></button>`).join('');
+  const hit = p => (!q || [p.name, p.repo, p.desc, p.stack, p.effect].join(' ').toLowerCase().includes(q))
+    && (filter === 'alle' || p.platforms?.includes(filter));
+  const T = { magi: 'Magi', andre: 'Apps', kilder: 'Kilder', guides: 'Guides' };
+  $('title').textContent = q ? 'Søgning' : T[tab];
   let html = '';
-  for (const c of data.categories) {
-    if (cat !== 'alle' && cat !== c.id) continue;
-    const ps = data.projects.filter(p => p.category === c.id && hit(p));
-    if (!ps.length) continue;
-    if (c.id === 'magi') {
-      const ios = ps.filter(p => p.platforms?.includes('ios')), web = ps.filter(p => !p.platforms?.includes('ios'));
-      if (ios.length) html += block('Magi — iPhone', ios);
-      if (web.length) html += block('Magi — Web', web);
-    } else html += block(c.name, ps);
+  const group = (label, ps) => ps.length ? (label ? `<div class="sec">${esc(label)}</div>` : '') + `<div class="list">${ps.map(card).join('')}</div>` : '';
+
+  if (q) {
+    html = group('', data.projects.filter(hit));
+  } else if (tab === 'magi') {
+    const ps = data.projects.filter(p => p.category === 'magi' && hit(p));
+    html = group('iPhone-apps', ps.filter(p => p.platforms?.includes('ios'))) + group('Webapps', ps.filter(p => !p.platforms?.includes('ios')));
+  } else if (tab === 'andre') {
+    for (const c of data.categories) if (c.id !== 'magi') html += group(c.name, data.projects.filter(p => p.category === c.id && hit(p)));
+  } else if (tab === 'kilder') {
+    html = `<div class="sec">Tilføj i SideStore</div>` + group('', data.projects.filter(p => p.sidestore));
+  } else {
+    html = `<div class="list">${GUIDES.map(g => `<a class="card" href="https://github.com/Thyxo/Thyxo/blob/main/${g.file}" target="_blank" rel="noopener">
+      <span class="ic" style="background:#0a84ff;color:#fff;font-size:28px">${{ magi: '✦', ios: '', web: '◎', agent: '✳' }[g.icon]}</span>
+      <div class="txt"><div class="nm">${g.name}</div><div class="sub">${g.sub}</div><div class="tiny">github.com/Thyxo/Thyxo</div></div><span class="run">Læs</span></a>`).join('')}</div>`;
   }
-  $('list').innerHTML = html || `<p class="empty">Intet matcher “${esc(q)}”.</p>`;
-  $('count').textContent = `${data.projects.length} projekter`;
+  $('list').innerHTML = html || `<p class="empty">Ingen apps${q ? ` matcher "${esc(q)}"` : ''}.</p>`;
+  data.projects.forEach(loadVersion);
 }
 
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1500); }
+/* ---------- detaljeside ---------- */
+function showDetail(repo) {
+  const p = data.projects.find(x => x.repo === repo);
+  if (!p) return hideDetail();
+  const c = data.categories.find(x => x.id === p.category);
+  const ios = p.platforms?.includes('ios');
+  const btns = [];
+  if (ios && p.sidestore) btns.push(`<a class="btn" href="sidestore://source?url=${encodeURIComponent(p.sidestore)}">Hent i SideStore</a>`);
+  if (p.web) btns.push(`<a class="btn${ios ? ' alt' : ''}" href="${esc(p.web)}" target="_blank" rel="noopener">Åbn webapp</a>`);
+  if (p.sidestore) btns.push(`<button class="btn alt" data-copy="${esc(p.sidestore)}">Kopiér source</button>`);
+  btns.push(`<a class="btn alt" href="https://github.com/Thyxo/${esc(p.repo)}" target="_blank" rel="noopener">GitHub</a>`);
+  const v = versions[p.repo];
+  const info = [['Kategori', c?.name], ['Platform', (p.platforms || []).map(x => x === 'ios' ? 'iPhone (IPA)' : 'Web (PWA)').join(' + ')],
+    ['Version', v?.v], ['Bundle', v?.bundle || p.bundle], ['Web', p.web && host(p.web)], ['Teknik', p.stack], ['Repo', 'Thyxo/' + p.repo]]
+    .filter(r => r[1]).map(r => `<div class="r"><span>${r[0]}</span><span>${esc(r[1])}</span></div>`).join('');
+  const shots = (p.screenshots || []).length
+    ? `<div class="shots">${p.screenshots.map(s => `<img src="${esc(s)}" alt="" loading="lazy" data-zoom>`).join('')}</div>`
+    : `<div class="noshots">Ingen screenshots endnu</div>`;
+  $('detailBody').innerHTML = `
+    <div class="hero" data-tint="${esc(p.repo)}" style="${tintVars(tints[p.repo])}">
+      <button class="back pill" id="back" aria-label="Tilbage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="head">${icon(p)}<div><h2>${esc(p.name)}</h2><p>${esc(p.desc)}</p></div></div>
+      <div class="actions" data-tint="${esc(p.repo)}" style="${tintVars(tints[p.repo])};background:none">${btns.join('')}</div>
+    </div>
+    <div class="box"><h3>Effekten</h3><p>${esc(p.effect || p.desc)}</p></div>
+    ${p.steps?.length ? `<div class="box" data-tint="${esc(p.repo)}" style="${tintVars(tints[p.repo])};background:var(--card)"><h3>Sådan gør du</h3><ol>${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+    <div class="box"><h3>Screenshots</h3>${shots}</div>
+    <div class="box rows"><h3>Info</h3>${info}</div>`;
+  $('detail').scrollTop = 0;
+  document.body.classList.add('detail');
+}
+function hideDetail() { document.body.classList.remove('detail'); }
+function route() {
+  const m = location.hash.match(/^#\/app\/(.+)$/);
+  m ? showDetail(decodeURIComponent(m[1])) : hideDetail();
+}
 
+/* ---------- hændelser ---------- */
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1600); }
 document.addEventListener('click', e => {
-  const tab = e.target.closest('nav button');
-  if (tab) { cat = tab.dataset.cat; try { localStorage.setItem('thyxo:cat', cat); } catch (_) {} return render(); }
+  const t = e.target.closest('[data-tab]');
+  if (t) { tab = t.dataset.tab; $('q').value = ''; try { localStorage.setItem('thyxo:tab', tab); } catch (_) {} $('home').scrollTop = 0; return render(); }
+  const o = e.target.closest('[data-open]');
+  if (o && !e.target.closest('a')) { location.hash = '#/app/' + encodeURIComponent(o.dataset.open); return; }
+  if (e.target.closest('#back')) { history.length > 1 && location.hash ? history.back() : (location.hash = ''); return; }
   const cp = e.target.closest('[data-copy]');
   if (cp) { navigator.clipboard?.writeText(cp.dataset.copy).then(() => toast('Source kopieret'), () => prompt('Kopiér:', cp.dataset.copy)); return; }
-  const row = e.target.closest('.row');
-  if (row) { const li = row.parentElement, open = !li.classList.contains('open');
-    document.querySelectorAll('li.open').forEach(x => { x.classList.remove('open'); x.querySelector('.row').setAttribute('aria-expanded', 'false'); });
-    li.classList.toggle('open', open); row.setAttribute('aria-expanded', open); }
+  const z = e.target.closest('[data-zoom]');
+  if (z) { $('lightbox').querySelector('img').src = z.src; $('lightbox').classList.add('on'); return; }
+  if (e.target.closest('#lightbox')) $('lightbox').classList.remove('on');
+});
+$('searchbtn').addEventListener('click', () => {
+  const on = $('searchbox').classList.toggle('on');
+  if (on) { $('home').scrollTop = 0; $('q').focus(); } else { $('q').value = ''; render(); }
+});
+$('filter').addEventListener('click', () => {
+  const i = (FILTERS.findIndex(f => f[0] === filter) + 1) % FILTERS.length;
+  filter = FILTERS[i][0]; toast(FILTERS[i][1]); render();
 });
 $('q').addEventListener('input', render);
+addEventListener('hashchange', route);
 
-// Fix til den sorte bar i bunden (guides/skabeloner/viewport-fix.js)
+/* swipe fra venstre kant = tilbage (som iOS) */
+(() => {
+  let x0 = null;
+  $('detail').addEventListener('touchstart', e => { const x = e.touches[0].clientX; x0 = x < 28 ? x : null; }, { passive: true });
+  $('detail').addEventListener('touchend', e => { if (x0 != null && e.changedTouches[0].clientX - x0 > 80) history.back(); x0 = null; });
+})();
+
+/* ---------- fix til den sorte bar i bunden (guides/skabeloner/viewport-fix.js) ---------- */
 const probe = document.createElement('div');
 probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none';
 document.body.appendChild(probe);
@@ -188,9 +331,9 @@ document.addEventListener('visibilitychange', () => setTimeout(fitViewport, 100)
 
 fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   data = d;
-  if (cat !== 'alle' && !d.categories.some(c => c.id === cat)) cat = 'alle';
-  render();
-}).catch(() => { $('count').textContent = 'Kunne ikke hente projects.json'; });
+  if (!['magi', 'andre', 'kilder', 'guides'].includes(tab)) tab = 'magi';
+  render(); route();
+}).catch(() => { $('list').innerHTML = '<p class="empty">Kunne ikke hente projects.json</p>'; });
 
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
