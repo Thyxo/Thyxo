@@ -353,17 +353,22 @@
    "name": "Fake Google",
    "category": "magi",
    "platforms": [
-    "web"
+    "web",
+    "ios"
    ],
-   "desc": "Falsk Google-forside der sender søgeordet til relæet.",
-   "stack": "vanilla JS",
-   "effect": "Ligner Googles mobil-forside. Tilskuerens søgning sendes til relæet, og de lander på den ægte Google.",
+   "desc": "Falsk Google-forside: peek af søgningen og inject af et ord fra din telefon.",
+   "stack": "vanilla JS, SwiftUI (Peek)",
+   "effect": "Ligner Googles mobil-forside. Du ser live, hvad tilskueren søger på (Peek), eller sender selv et ord fra lommen, så deres telefon springer til en ægte Google-søgning på det (Inject).",
    "steps": [
-    "Åbn siden på tilskuerens telefon.",
-    "De søger og trykker Søg.",
-    "Du ser ordet på peek.html eller i dine apps via relæet."
+    "Åbn soeg.vercel.app/?r=dit-rum på tilskuerens telefon (URL'en ryddes).",
+    "Peek: de søger og trykker Søg. Ordet kommer i Peek-appen med haptik, og de lander på ægte Google.",
+    "Inject: send et ord fra Peek-appen (tekst, liste eller swipes i lommen). Deres side springer til ægte Google, billeder, Maps eller YouTube.",
+    "Hold på Google-logoet for hemmeligt at skifte søgetype."
    ],
-   "screenshots": []
+   "screenshots": [],
+   "web": "https://soeg.vercel.app",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/FakeGoogle/main/sidestore/apps.json",
+   "bundle": "dk.thyxo.peek"
   },
   {
    "repo": "Tactical-Tracker",
