@@ -92,3 +92,16 @@ const MENU_OPEN = {
 - **`fakehome.js`** (Notes/Noter+/Stopwatch+): falsk hjemmeskærm med tal-input via swipes, se `Notes-app/FAKEHOME.md`. Det er selvstændigt (injicerer egen DOM og CSS). Kopiér filen, og kald `FakeHome.init({...})`.
 - **Lommeregneren** `src/calc/*` fra Calcplus kopieres uændret (Number Reader). Ret i Calcplus og kopiér.
 - **Relæet** (Railway-projektet `magic-relay`, `https://relay-production-03f5.up.railway.app`) bruges, når én enhed skal sende til en anden (Fake Google → Noter+, Mosaik).
+- **`liquid-glass.js`** (`viewer/liquid-glass.js` + `viewer/vendor/html2canvas-pro.min.js`): ægte iOS 26 Liquid Glass via WebGPU (shader fra arya3d/liquid-glass-webgpu, MIT). Glasset bryder, spreder og spejler indholdet bag knapperne. Kopiér begge filer, og kald:
+  ```js
+  LiquidGlass.init({ html2canvas: 'vendor/html2canvas-pro.min.js' }).then(ok => {
+    if (!ok) return;                         // ingen WebGPU: CSS-glasset bliver stående
+    const src = () => document.querySelector('.wrap');   // det indhold, der scroller bag glasset
+    LiquidGlass.attach(document.getElementById('tabbar'), { source: src });
+  });
+  ```
+  - Elementet skal have et almindeligt CSS-glas (`backdrop-filter`) som fallback. Modulet slår det fra, når WebGPU kører (`html.lg-on`).
+  - `source` skal være scroll-indholdet, ikke `body`. Modulet tager et snapshot af det og følger scroll-positionen.
+  - Skift ikke `ignoreElements` i `capture()`: kloner html2canvas WebGPU-canvasserne, dør GPU-enheden.
+  - Brug ikke inline `onload`/`onerror` i HTML'en. html2canvas kloner dem uden for siden, og så fejler de.
+  - Kræver iOS 26 / Safari 26 eller Chrome. Look justeres i `opts` (`tint`, `frost`, `lensRefraction`, `dispersion`).

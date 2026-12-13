@@ -48,6 +48,7 @@ body.scrolled .navtitle{opacity:1}
 .edge{position:fixed;left:0;right:0;z-index:14;pointer-events:none}
 .edge.t{top:0;height:calc(var(--safe-top) + 64px);background:linear-gradient(#000 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,0));
   -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.lg-on .edge.b{opacity:.45}
 .edge.b{bottom:0;height:calc(var(--safe-bottom) + 110px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75) 55%,#000)}
 h1{font-size:34px;font-weight:700;letter-spacing:.3px;margin:calc(54px) 2px 16px}
 .sec{font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--gray);margin:26px 8px 10px}
@@ -174,6 +175,7 @@ ol li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:
 <div class="toast glass" id="toast"></div>
 <div class="lightbox" id="lightbox"><img alt=""></div>
 
+<script src="liquid-glass.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
@@ -221,10 +223,13 @@ function applyTint(repo) {
 }
 function icon(p) {
   return p.icon
-    ? `<img class="ic" src="${esc(p.icon)}" alt="" data-repo="${esc(p.repo)}" onload="iconLoaded(this)" onerror="this.outerHTML='<span class=ic>${esc(mono(p.name))}</span>'">`
+    ? `<img class="ic" src="${esc(p.icon)}" alt="" data-repo="${esc(p.repo)}" data-mono="${esc(mono(p.name))}">`
     : `<span class="ic">${esc(mono(p.name))}</span>`;
 }
 window.iconLoaded = img => { const r = img.dataset.repo; if (!(r in tints)) { tints[r] = tintFrom(img); } applyTint(r); };
+// ikoner: load/error fanges centralt (ingen inline-handlere, så kopier af siden ikke fejler)
+document.addEventListener('load', e => { if (e.target.matches?.('img.ic')) iconLoaded(e.target); }, true);
+document.addEventListener('error', e => { const t = e.target; if (t.matches?.('img.ic')) t.replaceWith(Object.assign(document.createElement('span'), { className: 'ic', textContent: t.dataset.mono })); }, true);
 
 /* ---------- version fra SideStore-source ---------- */
 function loadVersion(p) {
@@ -443,6 +448,16 @@ fetch('projects.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   if (!['magi', 'andre', 'kilder', 'guides'].includes(tab)) tab = 'magi';
   render(); route();
 }).catch(() => { $('list').innerHTML = '<p class="empty">Kunne ikke hente projects.json</p>'; });
+
+/* ---------- Liquid Glass (WebGPU) på fanebjælke, søgning og knapper ---------- */
+window.LiquidGlass?.init({ html2canvas: 'vendor/html2canvas-pro.min.js' }).then(ok => {
+  if (!ok) return;
+  const home = () => $('home').querySelector('.wrap'), detail = () => $('detailBody');
+  LiquidGlass.attach($('tabbar'), { source: home });
+  LiquidGlass.attach($('searchbtn'), { source: home });
+  document.querySelectorAll('.top .pill').forEach(el => LiquidGlass.attach(el, { source: home }));
+  LiquidGlass.attach($('back'), { source: detail });
+});
 
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>
