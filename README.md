@@ -19,6 +19,8 @@ Jeg bygger apps og værktøjer: mentalisme-rekvisitter, spil, Minecraft-værktø
 | App | Hvad den gør |
 |---|---|
 | [Mosaik](https://github.com/Thyxo/Mosaik) | Falsk Fotos-app. Zoomes der ud, danner billederne forudsigelsen |
+| [Bio](https://github.com/Thyxo/Insta-Prediction) | Tanken står i bioen på din ægte Instagram-profil |
+| [RePhoto](https://github.com/Thyxo/RePhoto) | Falsk Fotos-app: kortet på billedet skifter til det nævnte kort |
 | [KameraPlus](https://github.com/Thyxo/digital-change) | Kamera-klon, hvor et blåt kort vises som rødt |
 | [MindTrace](https://github.com/Thyxo/Lie-Detector) | Magnet-løgnedetektor med skjult vibration |
 | [Penge Trick](https://github.com/Thyxo/Penge-trick) | En pengeseddel trækkes ud af skærmen (også webapp) |
@@ -34,9 +36,10 @@ Jeg bygger apps og værktøjer: mentalisme-rekvisitter, spil, Minecraft-værktø
 | [Notes](https://github.com/Thyxo/Notes-app) | Noter-klon med tvungen liste og falsk hjemmeskærm |
 | [Card Detector](https://github.com/Thyxo/Kort-detektor) | "Detektor" der lyser op ved det valgte kort |
 | [Magix Dices](https://github.com/Thyxo/Dice) | To 3D-terninger med skjult force |
+| [Vægtløs](https://github.com/Thyxo/Tomt-Repo) | Ikonerne på din hjemmeskærm mister tyngdekraften |
 | [Memdeck+](https://github.com/Thyxo/MemdeckPlus) | Lær og brug memorerede kortspil |
 | [eReolen](https://github.com/Thyxo/Ereolen) | E-bogsapp med H.C. Andersen-eventyr som rekvisit |
-| [Fake Google](https://github.com/Thyxo/FakeGoogle) | Falsk Google-forside, der sender søgeordet til relæet |
+| [Fake Google](https://github.com/Thyxo/FakeGoogle) | Falsk Google-forside med peek og inject (også iOS-app) |
 
 ## ✅ Produktivitet
 | App | Hvad den gør |

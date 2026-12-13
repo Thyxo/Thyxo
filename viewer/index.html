@@ -27,17 +27,29 @@ a{color:inherit;text-decoration:none}
 svg{display:block}
 #stage{position:fixed;left:0;right:0;top:0;height:var(--app-h,100%);overflow:hidden;contain:paint}
 .view{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-  padding:calc(var(--safe-top) + 12px) calc(16px + var(--safe-right)) calc(var(--safe-bottom) + 120px) calc(16px + var(--safe-left));
+  padding:calc(var(--safe-top) + 12px) calc(16px + var(--safe-right)) calc(var(--safe-bottom) + 110px) calc(16px + var(--safe-left));
   transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .3s}
 .wrap{max-width:640px;margin:0 auto}
 
-/* glas-knapper øverst */
-.top{display:flex;justify-content:space-between;align-items:center;height:52px;margin-top:4px}
-.pill{display:flex;align-items:center;height:52px;border-radius:26px;background:var(--glass);border:.5px solid var(--glass-line);
-  -webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
-.pill > *{width:56px;height:52px;display:grid;place-items:center}
-.pill svg{width:26px;height:26px}
-h1{font-size:40px;font-weight:700;letter-spacing:.2px;margin:26px 4px 18px}
+/* værktøjslinje øverst (fast, som iOS 26) */
+.top{position:fixed;left:0;right:0;top:0;z-index:15;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(var(--safe-top) + 6px) calc(16px + var(--safe-right)) 0 calc(16px + var(--safe-left));height:calc(var(--safe-top) + 50px);pointer-events:none}
+.top > *{pointer-events:auto}
+.glass{background:rgba(30,30,32,.72);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 1px .5px rgba(255,255,255,.16),inset 0 -.5px .5px rgba(255,255,255,.06),inset 0 0 0 .75px rgba(255,255,255,.09),0 6px 20px rgba(0,0,0,.35)}
+.pill{display:flex;align-items:center;height:44px;border-radius:22px}
+.pill > *{width:46px;height:44px;display:grid;place-items:center;transition:opacity .15s}
+.pill > *:active{opacity:.5}
+.pill svg{width:22px;height:22px}
+.navtitle{position:absolute;left:50%;top:calc(var(--safe-top) + 6px);height:44px;line-height:44px;transform:translateX(-50%);font-size:17px;font-weight:600;
+  opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+body.scrolled .navtitle{opacity:1}
+/* kant-effekt: indholdet toner ud under statuslinjen og fanebjælken */
+.edge{position:fixed;left:0;right:0;z-index:14;pointer-events:none}
+.edge.t{top:0;height:calc(var(--safe-top) + 64px);background:linear-gradient(#000 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,0));
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.edge.b{bottom:0;height:calc(var(--safe-bottom) + 110px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.75) 55%,#000)}
+h1{font-size:34px;font-weight:700;letter-spacing:.3px;margin:calc(54px) 2px 16px}
 .sec{font-size:13px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--gray);margin:26px 8px 10px}
 .sec:first-of-type{margin-top:0}
 
@@ -54,29 +66,59 @@ h1{font-size:40px;font-weight:700;letter-spacing:.2px;margin:26px 4px 18px}
 .run{flex:none;min-width:80px;height:40px;padding:0 18px;border-radius:20px;background:var(--btn,var(--fill));font-weight:600;font-size:17px;display:grid;place-items:center}
 .empty{color:var(--gray);text-align:center;padding:48px 0}
 
-/* fanebjælke */
-.tabbar{position:fixed;left:0;right:0;bottom:calc(var(--safe-bottom) + 8px);display:flex;gap:10px;justify-content:center;padding:0 14px;z-index:20;
-  transition:transform .35s cubic-bezier(.2,.9,.25,1)}
-.tabs{display:flex;padding:5px;border-radius:36px;flex:1;max-width:470px}
-.tab{flex:1;height:62px;border-radius:31px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:500;color:var(--text)}
-.tab svg{width:27px;height:27px}
-.tab[aria-selected=true]{background:rgba(255,255,255,.12);color:var(--blue)}
-.searchbtn{width:72px;height:72px;border-radius:36px;display:grid;place-items:center;flex:none}
-.searchbtn svg{width:30px;height:30px}
-.searchbox{display:none;margin:-6px 0 18px}
-.searchbox.on{display:block}
-.searchbox input{width:100%;height:44px;border-radius:12px;border:0;padding:0 14px;background:var(--card);color:var(--text);font:inherit;outline:none;-webkit-user-select:text;user-select:text}
+/* fanebjælke: Liquid Glass fra Stopwatch+ (målt på iOS 26) + søgeknap */
+.dock{position:fixed;left:calc(21px + var(--safe-left));right:calc(21px + var(--safe-right));bottom:max(calc(var(--safe-bottom) - 12px + var(--kb,0px)),calc(10px + var(--kb,0px)));
+  display:flex;gap:9px;z-index:20;transition:transform .4s cubic-bezier(.2,.9,.25,1),bottom .25s}
+@media (min-width:600px){.dock{left:50%;right:auto;width:520px;transform:translateX(-50%)}}
+.tabbar{position:relative;flex:1;min-width:62px;height:62px;border-radius:31px;display:flex;justify-content:space-around;padding:0 6px;touch-action:none;
+  transition:transform .35s cubic-bezier(.3,1.4,.5,1),flex .45s cubic-bezier(.2,.9,.25,1),padding .3s}
+.tabbar.press{transform:scale(1.035)}
+.tab-pill{--x:0px;--sx:1;--sy:1;position:absolute;top:4px;left:0;height:54px;width:82px;border-radius:27px;background:rgba(255,255,255,.11);
+  transform:translateX(var(--x)) scale(var(--sx),var(--sy));transition:transform .5s cubic-bezier(.25,1.35,.4,1),width .5s cubic-bezier(.25,1.35,.4,1),opacity .2s;pointer-events:none}
+.tab-pill.lens{--sx:1.18;--sy:1.12;z-index:3;background:rgba(255,255,255,.045);-webkit-backdrop-filter:brightness(1.22) saturate(1.2);backdrop-filter:brightness(1.22) saturate(1.2);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 2px 5px rgba(255,255,255,.28),inset 0 -3px 7px rgba(255,255,255,.12),inset 4px 0 8px rgba(255,150,60,.16),inset -4px 0 8px rgba(80,150,255,.16),0 6px 20px rgba(0,0,0,.45)}
+.tab-pill.drag{transition:width .3s,opacity .2s}
+.tab{position:relative;z-index:1;flex:1;max-width:96px;height:62px;display:flex;flex-direction:column;align-items:center;padding-top:9.6px;color:#f5f5f5;font-size:10px;font-weight:600;letter-spacing:.05px;transition:color .2s,opacity .2s}
+.tab span{margin-top:3px;line-height:12px;white-space:nowrap}
+.tab svg{width:26px;height:26px}
+.tab[aria-selected=true]{color:var(--blue)}
+.searchbtn{flex:none;width:62px;height:62px;border-radius:31px;display:flex;align-items:center;gap:8px;padding:0 18px;overflow:hidden;
+  transition:flex .45s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.9,.25,1)}
+.searchbtn svg{flex:none;width:26px;height:26px}
+.searchbtn input{flex:1;min-width:0;height:62px;border:0;background:none;color:var(--text);font:inherit;font-size:17px;outline:none;opacity:0;pointer-events:none;-webkit-user-select:text;user-select:text}
+.searchbtn input::placeholder{color:var(--gray)}
+.searchbtn input::-webkit-search-cancel-button{display:none}
+.clear{flex:none;width:22px;height:22px;border-radius:11px;background:rgba(235,235,245,.3);color:#000;display:none;place-items:center;font-size:13px;font-weight:700}
+/* søgning: fanebjælken bliver til en cirkel med den aktive fane, søgefeltet folder sig ud */
+body.searching .tabbar{flex:0 0 62px;padding:0}
+body.searching .tab:not([aria-selected=true]),body.searching .tab-pill{opacity:0;pointer-events:none}
+body.searching .tab:not([aria-selected=true]){position:absolute}
+body.searching .tab[aria-selected=true]{max-width:none;padding-top:0;justify-content:center;color:#f5f5f5}
+body.searching .tab[aria-selected=true] span{display:none}
+body.searching .searchbtn{flex:1;width:auto}
+body.searching .searchbtn input{opacity:1;pointer-events:auto}
+body.searching .clear.on{display:grid}
 
 /* detaljeside */
 #detail{transform:translateX(100%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.9,.25,1),visibility 0s .42s;background:var(--bg);z-index:30;padding-top:0}
 body.detail #detail{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.9,.25,1)}
 body.detail #home{transform:translateX(-22%);opacity:.4}
-body.detail .tabbar{transform:translateY(140%)}
+body.detail .dock{transform:translateY(150%)}
+@media (min-width:600px){body.detail .dock{transform:translate(-50%,150%)}}
+body.detail .top,body.detail .navtitle{opacity:0;pointer-events:none}
 .hero{margin:0 calc(-16px - var(--safe-right)) 0 calc(-16px - var(--safe-left));padding:calc(var(--safe-top) + 12px) calc(16px + var(--safe-right)) 26px calc(16px + var(--safe-left));
   background:linear-gradient(180deg,var(--tint,#1c1c1e) 0%,var(--tint,#1c1c1e) 55%,#000 100%)}
-.back{width:48px;height:48px;border-radius:24px}
-.back svg{width:24px;height:24px}
-.head{display:flex;gap:18px;align-items:center;margin-top:22px}
+.dtop{position:fixed;left:0;right:0;top:0;z-index:35;padding:calc(var(--safe-top) + 6px) calc(16px + var(--safe-right)) 0 calc(16px + var(--safe-left));height:calc(var(--safe-top) + 50px);pointer-events:none;opacity:0;transition:opacity .25s}
+body.detail .dtop{opacity:1}
+.dtop::before{content:"";position:absolute;inset:0 0 -14px;background:linear-gradient(#000,rgba(0,0,0,.8) 55%,rgba(0,0,0,0));opacity:0;transition:opacity .2s}
+body.dscrolled .dtop::before{opacity:1}
+.dtop > *{position:relative}
+.dtop > *{pointer-events:auto}
+.back{width:44px;height:44px;border-radius:22px;display:grid;place-items:center}
+.back svg{width:20px;height:20px}
+.dtitle{position:absolute;left:50%;top:calc(var(--safe-top) + 6px);line-height:44px;transform:translateX(-50%);font-size:17px;font-weight:600;opacity:0;transition:opacity .2s;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.dscrolled .dtitle{opacity:1}
+.head{display:flex;gap:18px;align-items:center;margin-top:58px}
 .head .ic{width:112px;height:112px;border-radius:26px;font-size:36px}
 .head h2{margin:0;font-size:28px;font-weight:700;line-height:1.15}
 .head p{margin:4px 0 0;color:var(--gray);font-size:15px}
@@ -97,7 +139,7 @@ ol li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:
 .rows .r{display:flex;justify-content:space-between;gap:16px;padding:11px 0;font-size:16px}
 .rows .r + .r{border-top:.5px solid var(--sep)}
 .rows .r span:last-child{color:var(--gray);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-user-select:text;user-select:text}
-.toast{position:fixed;left:50%;top:calc(var(--safe-top) + 14px);transform:translate(-50%,-30px);opacity:0;z-index:50;padding:12px 18px;border-radius:22px;font-size:15px;font-weight:500;transition:.3s;pointer-events:none}
+.toast{position:fixed;left:50%;top:calc(var(--safe-top) + 62px);transform:translate(-50%,-30px);opacity:0;z-index:50;padding:12px 18px;border-radius:22px;font-size:15px;font-weight:500;transition:.3s;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .lightbox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;place-items:center;padding:calc(var(--safe-top) + 20px) 20px calc(var(--safe-bottom) + 20px)}
 .lightbox.on{display:grid}
@@ -107,33 +149,29 @@ ol li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:
 <body>
 <div id="stage">
 <div class="view" id="home"><div class="wrap">
-  <div class="top">
-    <div class="pill">
-      <a href="https://github.com/Thyxo" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></a>
-      <button data-tab="guides" aria-label="Guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.7"/><circle cx="12" cy="18.2" r=".6" fill="currentColor"/></svg></button>
-    </div>
-    <div class="pill">
-      <button id="filter" aria-label="Filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 9h9M9 12.2h6M10.7 15.4h2.6"/></svg></button>
-    </div>
-  </div>
   <h1 id="title">Magi</h1>
-  <div class="searchbox" id="searchbox"><input id="q" type="search" placeholder="Søg i apps" autocomplete="off"></div>
   <div id="list"></div>
 </div></div>
 
 <div class="view" id="detail"><div class="wrap" id="detailBody"></div></div>
 </div>
 
-<nav class="tabbar">
-  <div class="tabs pill" role="tablist">
-    <button class="tab" role="tab" data-tab="magi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.8 5.2 5.2 1.8-5.2 1.8L12 16.5l-1.8-5.2L5 9.5l5.2-1.8z"/><path d="M18.5 14l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" opacity=".7"/></svg>Magi</button>
-    <button class="tab" role="tab" data-tab="andre"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l9.2 4.6-9.2 4.6-9.2-4.6z"/><path d="M3.6 11.2L12 15.4l8.4-4.2 .8.4-9.2 4.6-9.2-4.6z" opacity=".75"/><path d="M3.6 15.4L12 19.6l8.4-4.2.8.4L12 20.4l-9.2-4.6z" opacity=".5"/></svg>Apps</button>
-    <button class="tab" role="tab" data-tab="kilder"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="7" width="4" height="13" rx="1" opacity=".8"/><rect x="15" y="3" width="2.6" height="17" rx="1" opacity=".65"/><rect x="18.6" y="9" width="2.4" height="11" rx="1" opacity=".5"/></svg>Kilder</button>
-    <button class="tab" role="tab" data-tab="guides"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M13 3h5.5A1.5 1.5 0 0 1 20 4.5v14a1.5 1.5 0 0 1-1.5 1.5H13z" opacity=".65"/></svg>Guides</button>
+<div class="edge t"></div><div class="edge b"></div>
+<header class="top">
+  <div class="pill glass">
+    <a href="https://github.com/Thyxo" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></a>
+    <button data-tab="guides" aria-label="Guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.7"/><circle cx="12" cy="18.4" r=".7" fill="currentColor"/></svg></button>
   </div>
-  <button class="searchbtn pill" id="searchbtn" aria-label="Søg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
-</nav>
-<div class="toast pill" id="toast"></div>
+  <div class="navtitle" id="navtitle">Magi</div>
+  <div class="pill glass"><button id="filter" aria-label="Filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button></div>
+</header>
+<div class="dtop"><button class="back glass" id="back" aria-label="Tilbage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5L7.5 12l7.5 7.5"/></svg></button><div class="dtitle" id="dtitle"></div></div>
+<div class="dock">
+  <nav class="tabbar glass" id="tabbar" role="tablist"><div class="tab-pill" id="tabPill"></div><button class="tab" role="tab" data-tab="magi"><svg viewBox="0 0 26 26" fill="currentColor"><path d="M11 2.5l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2z"/><path d="M19.8 15.2l1 2.9 2.9 1-2.9 1-1 2.9-1-2.9-2.9-1 2.9-1z"/></svg><span>Magi</span></button><button class="tab" role="tab" data-tab="andre"><svg viewBox="0 0 26 26" fill="currentColor"><rect x="3" y="3" width="8.6" height="8.6" rx="2.6"/><rect x="14.4" y="3" width="8.6" height="8.6" rx="2.6"/><rect x="3" y="14.4" width="8.6" height="8.6" rx="2.6"/><rect x="14.4" y="14.4" width="8.6" height="8.6" rx="2.6"/></svg><span>Apps</span></button><button class="tab" role="tab" data-tab="kilder"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 21V5M10.5 21V9M16 21V3.5M21.5 21v-8"/></svg><span>Kilder</span></button><button class="tab" role="tab" data-tab="guides"><svg viewBox="0 0 26 26" fill="currentColor"><path d="M2.8 5.6c2.9-1.3 6.1-1.3 9.2.6v15.4c-3.1-1.8-6.3-1.8-9.2-.6z"/><path d="M14 6.2c3.1-1.9 6.3-1.9 9.2-.6v15.4c-2.9-1.2-6.1-1.2-9.2.6z" opacity=".75"/></svg><span>Guides</span></button></nav>
+  <label class="searchbtn glass" id="searchbtn" aria-label="Søg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5"/></svg>
+    <input id="q" type="search" placeholder="Søg i apps" autocomplete="off" enterkeyhint="search"><button class="clear" id="clear" aria-label="Ryd">✕</button></label>
+</div>
+<div class="toast glass" id="toast"></div>
 <div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
@@ -214,11 +252,13 @@ const card = p => `<div class="card" data-tint="${esc(p.repo)}" style="${tintVar
 
 function render() {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === tab));
+  placePill(true);
   const q = $('q').value.trim().toLowerCase();
   const hit = p => (!q || [p.name, p.repo, p.desc, p.stack, p.effect].join(' ').toLowerCase().includes(q))
     && (filter === 'alle' || p.platforms?.includes(filter));
   const T = { magi: 'Magi', andre: 'Apps', kilder: 'Kilder', guides: 'Guides' };
-  $('title').textContent = q ? 'Søgning' : T[tab];
+  $('title').textContent = $('navtitle').textContent = q ? 'Søgning' : T[tab];
+  $('clear').classList.toggle('on', !!q);
   let html = '';
   const group = (label, ps) => ps.length ? (label ? `<div class="sec">${esc(label)}</div>` : '') + `<div class="list">${ps.map(card).join('')}</div>` : '';
 
@@ -260,7 +300,6 @@ function showDetail(repo) {
     : `<div class="noshots">Ingen screenshots endnu</div>`;
   $('detailBody').innerHTML = `
     <div class="hero" data-tint="${esc(p.repo)}" style="${tintVars(tints[p.repo])}">
-      <button class="back pill" id="back" aria-label="Tilbage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="head">${icon(p)}<div><h2>${esc(p.name)}</h2><p>${esc(p.desc)}</p></div></div>
       <div class="actions" data-tint="${esc(p.repo)}" style="${tintVars(tints[p.repo])};background:none">${btns.join('')}</div>
     </div>
@@ -268,7 +307,8 @@ function showDetail(repo) {
     ${p.steps?.length ? `<div class="box" data-tint="${esc(p.repo)}" style="${tintVars(tints[p.repo])};background:var(--card)"><h3>Sådan gør du</h3><ol>${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
     <div class="box"><h3>Screenshots</h3>${shots}</div>
     <div class="box rows"><h3>Info</h3>${info}</div>`;
-  $('detail').scrollTop = 0;
+  $('dtitle').textContent = p.name;
+  $('detail').scrollTop = 0; document.body.classList.remove('dscrolled');
   document.body.classList.add('detail');
 }
 function hideDetail() { document.body.classList.remove('detail'); }
@@ -281,7 +321,11 @@ function route() {
 function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1600); }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tab]');
-  if (t) { tab = t.dataset.tab; $('q').value = ''; try { localStorage.setItem('thyxo:tab', tab); } catch (_) {} $('home').scrollTop = 0; return render(); }
+  if (t) {
+    if (document.body.classList.contains('searching') && t.closest('#tabbar')) return endSearch();
+    if (suppressClick) return;
+    return selectTab(t.dataset.tab);
+  }
   const o = e.target.closest('[data-open]');
   if (o && !e.target.closest('a')) { location.hash = '#/app/' + encodeURIComponent(o.dataset.open); return; }
   if (e.target.closest('#back')) { history.length > 1 && location.hash ? history.back() : (location.hash = ''); return; }
@@ -291,9 +335,74 @@ document.addEventListener('click', e => {
   if (z) { $('lightbox').querySelector('img').src = z.src; $('lightbox').classList.add('on'); return; }
   if (e.target.closest('#lightbox')) $('lightbox').classList.remove('on');
 });
-$('searchbtn').addEventListener('click', () => {
-  const on = $('searchbox').classList.toggle('on');
-  if (on) { $('home').scrollTop = 0; $('q').focus(); } else { $('q').value = ''; render(); }
+function selectTab(name) {
+  const same = name === tab;
+  tab = name; $('q').value = ''; try { localStorage.setItem('thyxo:tab', tab); } catch (_) {}
+  if (same) $('home').scrollTo({ top: 0, behavior: 'smooth' }); else $('home').scrollTop = 0;
+  render();
+}
+function startSearch() {
+  if (document.body.classList.contains('searching')) return;
+  document.body.classList.add('searching'); setTimeout(() => $('q').focus(), 30);
+}
+function endSearch() {
+  document.body.classList.remove('searching'); $('q').value = ''; $('q').blur(); render();
+}
+$('searchbtn').addEventListener('click', e => { if (e.target.closest('#clear')) { e.preventDefault(); $('q').value = ''; $('q').focus(); render(); return; } startSearch(); });
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') $('q').blur(); if (e.key === 'Escape') endSearch(); });
+
+/* ---------- glidende pille + linse (fra Stopwatch+) ---------- */
+const pill = $('tabPill'), tabbar = $('tabbar');
+let suppressClick = false;
+const tabsEls = () => [...tabbar.querySelectorAll('.tab')];
+function pillWidth(el) { return Math.min(el.offsetWidth + 6, 96); }
+function placePill(animate) {
+  const el = tabbar.querySelector('.tab[aria-selected=true]'); if (!el) return;
+  const w = pillWidth(el), cx = el.offsetLeft + el.offsetWidth / 2;
+  if (!animate) pill.style.transition = 'none';
+  pill.style.width = w + 'px';
+  pill.style.setProperty('--x', Math.max(4, Math.min(tabbar.clientWidth - w - 4, cx - w / 2)) + 'px');
+  if (!animate) { void pill.offsetWidth; pill.style.transition = ''; }
+}
+function nearestTab(x) {
+  let best = null, d = 1e9;
+  for (const el of tabsEls()) { const r = el.getBoundingClientRect(), dd = Math.abs(r.left + r.width / 2 - x); if (dd < d) { d = dd; best = el; } }
+  return best;
+}
+(() => {
+  let down = null, moved = false;
+  tabbar.addEventListener('pointerdown', e => {
+    if (document.body.classList.contains('searching')) return;
+    down = e.clientX; moved = false;
+    try { tabbar.setPointerCapture(e.pointerId); } catch (_) {}
+    tabbar.classList.add('press'); pill.classList.add('lens');
+  });
+  tabbar.addEventListener('pointermove', e => {
+    if (down == null) return;
+    if (!moved && Math.abs(e.clientX - down) < 6) return;
+    moved = true; pill.classList.add('drag');
+    const r = tabbar.getBoundingClientRect(), w = parseFloat(pill.style.width) || 82;
+    pill.style.width = pillWidth(nearestTab(e.clientX)) + 'px';
+    pill.style.setProperty('--x', Math.max(4, Math.min(r.width - w - 4, e.clientX - r.left - w / 2)) + 'px');
+  });
+  const end = (e, cancel) => {
+    if (down == null) return;
+    down = null; pill.classList.remove('drag');
+    setTimeout(() => { tabbar.classList.remove('press'); pill.classList.remove('lens'); }, moved ? 0 : 140);
+    if (!cancel) { suppressClick = true; setTimeout(() => suppressClick = false, 60); selectTab(nearestTab(e.clientX).dataset.tab); }
+    else placePill(true);
+  };
+  tabbar.addEventListener('pointerup', e => end(e, false));
+  tabbar.addEventListener('pointercancel', e => end(e, true));
+  addEventListener('resize', () => placePill(false));
+})();
+
+/* ---------- lille titel ved scroll + tastatur ---------- */
+$('home').addEventListener('scroll', () => document.body.classList.toggle('scrolled', $('home').scrollTop > 46), { passive: true });
+$('detail').addEventListener('scroll', () => document.body.classList.toggle('dscrolled', $('detail').scrollTop > 150), { passive: true });
+window.visualViewport?.addEventListener('resize', () => {
+  const vv = visualViewport, kb = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+  document.documentElement.style.setProperty('--kb', (kb > 80 ? kb : 0) + 'px');
 });
 $('filter').addEventListener('click', () => {
   const i = (FILTERS.findIndex(f => f[0] === filter) + 1) % FILTERS.length;

@@ -87,6 +87,28 @@
    "screenshots": []
   },
   {
+   "repo": "RePhoto",
+   "name": "RePhoto",
+   "category": "magi",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Falsk Fotos-app: kortet på billedet skifter til det nævnte kort.",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/RePhoto/main/sidestore/apps.json",
+   "bundle": "dk.thyxo.rephoto",
+   "stack": "SwiftUI, XcodeGen",
+   "icon": "icons/apps/RePhoto.webp",
+   "effect": "I tager et foto af tilskueren med et kort i hånden. Tilskueren nævner frit et kort, og når de åbner \"Fotos\", holder de præcis det kort på billedet. Billedet kan zoomes og bladres som et helt almindeligt foto.",
+   "steps": [
+    "Tag fotoet med den rigtige Kamera-app. Tilskueren holder kortet med forsiden mod kameraet.",
+    "Tilskueren nævner et kort.",
+    "Hold fingeren ½ sek. på \"Bibliotek\", og vælg kortet uset på listen.",
+    "Åbn billedet, og swipe oppefra og ned over kortet (eller tryk lyd ned). Kortet skifter.",
+    "Nulstil: kortlisten → Originalen."
+   ],
+   "screenshots": []
+  },
+  {
    "repo": "digital-change",
    "name": "KameraPlus",
    "category": "magi",
@@ -310,6 +332,26 @@
    "screenshots": []
   },
   {
+   "repo": "Tomt-Repo",
+   "name": "Vægtløs",
+   "category": "magi",
+   "platforms": [
+    "web"
+   ],
+   "desc": "Fjern tyngdekraften fra ikonerne på din hjemmeskærm.",
+   "web": "https://vaegtloes.vercel.app",
+   "stack": "vanilla JS, fysik",
+   "icon": "icons/apps/Tomt-Repo.webp",
+   "effect": "Telefonen viser din egen hjemmeskærm. Ét tryk, og ikonerne mister tyngdekraften. De falder, når du vipper telefonen, og kan kastes rundt med fingeren. Ryst, så hopper de på plads igen.",
+   "steps": [
+    "Sæt en ensfarvet baggrund, og tag et screenshot af hjemmeskærmen.",
+    "Vælg screenshottet i appen. Ikonerne skæres ud automatisk.",
+    "Tryk på et ikon for at slippe tyngdekraften løs. Vip eller kast.",
+    "Ryst hårdt for at sætte dem på plads. Menu: 5 tryk øverst til højre."
+   ],
+   "screenshots": []
+  },
+  {
    "repo": "MemdeckPlus",
    "name": "Memdeck+",
    "category": "magi",
@@ -368,7 +410,8 @@
    "screenshots": [],
    "web": "https://soeg.vercel.app",
    "sidestore": "https://raw.githubusercontent.com/Thyxo/FakeGoogle/main/sidestore/apps.json",
-   "bundle": "dk.thyxo.peek"
+   "bundle": "dk.thyxo.peek",
+   "icon": "icons/apps/FakeGoogle.webp"
   },
   {
    "repo": "Tactical-Tracker",
