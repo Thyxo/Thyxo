@@ -414,6 +414,27 @@
    "icon": "icons/apps/FakeGoogle.webp"
   },
   {
+   "repo": "SecretKeys",
+   "name": "SecretKeys",
+   "category": "magi",
+   "platforms": [
+    "ios"
+   ],
+   "desc": "Hemmeligt tastatur der ligner det danske iOS-tastatur: peek, force og bogstav-rutine.",
+   "sidestore": "https://raw.githubusercontent.com/Thyxo/SecretKeys/main/sidestore/apps.json",
+   "stack": "SwiftUI + UIKit (tastatur-udvidelse), relæ, XcodeGen",
+   "icon": "icons/apps/SecretKeys.webp",
+   "bundle": "dk.thyxo.secretkeys",
+   "effect": "Tilskueren skriver i en ægte app på din telefon (Google, Spotify, Noter) med et tastatur, der ligner Apples til forveksling. Du ser teksten live på din anden telefon eller ur, eller tastaturet skriver selv dit ord, dine bogstaver eller en hel tekst.",
+   "steps": [
+    "Tilføj tastaturet, slå Fuld adgang til, og vælg samme rum i begge apps. Klar-fanen viser, om alt virker.",
+    "Peek: tilskueren skriver og trykker retur. Teksten kommer i Peek-fanen eller som notifikation på uret.",
+    "Force: swipe ned på 1. forslag, så skriver hvert tryk dit ord. Bogstaver: dine bogstaver lander på de valgte pladser (slås til i værktøjslinjen).",
+    "Swipe ned på 2. forslag for værktøjer og info. Swipe til venstre over bjælken = panik."
+   ],
+   "screenshots": []
+  },
+  {
    "repo": "Tactical-Tracker",
    "name": "Tactical Tracker",
    "category": "produktivitet",
